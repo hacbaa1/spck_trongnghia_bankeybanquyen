@@ -1,0 +1,76 @@
+/* === KHUNG BAO NGOÀI CÙNG === */
+.wrapper {
+    display: flex;
+    flex-direction: column; /* Xếp chồng trên dưới */
+    width: fit-content;
+    margin: 20px auto;
+    
+    background-color: #000; /* Màu đen để tạo đường kẻ */
+    border: 12px solid #000; /* Viền dày ngoài cùng */
+    gap: 12px; /* Khoảng cách giữa Phần Trên và Phần Dưới */
+}
+
+.item {
+    padding: 0;
+    border: none;
+}
+
+/* Màu sắc chuẩn */
+.red { background-color: #d32f2f; }
+.yellow { background-color: #fbc02d; }
+.white { background-color: #f5f5f5; }
+
+
+/* =========================================
+   PHẦN TRÊN (Lưới 4 cột)
+   ========================================= */
+.part-top {
+    display: grid;
+    /* Cột: Nhỏ - Vừa - Lớn - Rất nhỏ */
+    grid-template-columns: 80px 100px 160px 60px;
+    /* Hàng: Cắt nhỏ để xử lý ô bên phải */
+    grid-template-rows: 50px 80px 50px;
+    
+    background-color: #000;
+    gap: 12px;
+}
+
+/* Mapping Phần Trên */
+.t1 { grid-column: 1; grid-row: 1 / 4; } /* Vàng cao trái */
+.t2 { grid-column: 2; grid-row: 1 / 4; } /* Đỏ cao */
+.t3 { grid-column: 3; grid-row: 1 / 3; } /* Trắng to */
+.t4 { grid-column: 3; grid-row: 3; }     /* Dải trắng ngang */
+.t5 { grid-column: 4; grid-row: 1; }     /* Trắng nhỏ 1 */
+.t6 { grid-column: 4; grid-row: 2; }     /* Trắng nhỏ 2 */
+.t7 { grid-column: 4; grid-row: 3; }     /* Vàng nhỏ */
+
+
+/* =========================================
+   PHẦN DƯỚI (Lưới 3 cột)
+   ========================================= */
+.part-bottom {
+    display: grid;
+    /* Cột: 3 cột kích thước khác nhau một chút */
+    /* Tôi chỉnh lại width một chút để tổng chiều ngang khớp với phần trên */
+    grid-template-columns: 100px 120px 204px;
+    
+    /* Hàng: Lệch nhau để tạo hiệu ứng so le */
+    grid-template-rows: 90px 60px 100px 70px;
+    
+    background-color: #000;
+    gap: 12px;
+}
+
+/* Mapping Phần Dưới */
+/* Cột 1 */
+.b1 { grid-column: 1; grid-row: 1 / 4; } /* Trắng cao */
+.b2 { grid-column: 1; grid-row: 4; }     /* Vàng thấp */
+
+/* Cột 2 */
+.b3 { grid-column: 2; grid-row: 1 / 3; } /* Đỏ vuông */
+.b4 { grid-column: 2; grid-row: 3 / 5; } /* Trắng dưới */
+
+/* Cột 3 */
+.b5 { grid-column: 3; grid-row: 1; }     /* Trắng đầu */
+.b6 { grid-column: 3; grid-row: 2 / 4; } /* Đỏ to */
+.b7 { grid-column: 3; grid-row: 4; }     /* Trắng cuối */

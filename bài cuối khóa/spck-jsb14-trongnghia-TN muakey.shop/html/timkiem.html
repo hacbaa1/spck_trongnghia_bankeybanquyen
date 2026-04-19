@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả tìm kiếm | MUAKEY-TN</title>
+    <!-- Link Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Link FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link CSS chính -->
+    <link rel="stylesheet" href="../styles/styles.css">
+
+    <style>
+        /* ================================================= */
+        /* === CẤU HÌNH CSS CHUẨN (KHÔNG DÙNG ZOOM NỮA) === */
+        /* ================================================= */
+
+        body {
+            /* Bỏ zoom để web nét và đồng bộ với thanh menu trên */
+            /* zoom: 0.8; */
+
+            background: linear-gradient(-45deg, #0E0A2F, #3a0ca3, #000000, #001e3c);
+            background-size: 400% 400%;
+            animation: chuyen-mau-nen 30s ease infinite;
+            color: white;
+            overflow-x: hidden;
+            margin: 0;
+
+            /* Đẩy nội dung xuống để không bị menu che */
+            padding-top: 110px;
+            /* 60px menu trắng + 50px menu đen */
+
+            /* Flexbox để đẩy Footer xuống đáy */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Class để căn giữa nội dung vào 1500px */
+        .container-1500 {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        /* Navbar & Topbar cố định */
+        .fixed-header-group {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1050;
+        }
+
+        /* Main tự giãn */
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        /* CÁC CSS FIX KHÁC */
+        .flag-icon {
+            width: 25px !important;
+            height: 18px !important;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .goog-te-banner-frame {
+            display: none !important;
+        }
+
+        .search-result-header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        @keyframes chuyen-mau-nen {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- === NHÓM HEADER CỐ ĐỊNH (TRẮNG + ĐEN) === -->
+    <div class="fixed-header-group">
+
+        <!-- 1. NAVBAR TRẮNG (FULL WIDTH) -->
+        <nav class="navbar bg-white shadow-sm" style="height: 60px;">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                    <div
+                        style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid #0d6efd;">
+                        <img src="../img/Avt-anime-nu-buon-3.jpg" alt="Logo"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <span class="fw-bold text-primary d-none d-md-block">MUAKEY-TN.COM</span>
+                </a>
+                <form class="d-flex flex-grow-1 mx-3 mx-lg-5" onsubmit="xuLyTimKiem(event)">
+                    <div class="input-group">
+                        <input id="searchInput" class="form-control" type="search" placeholder="Bạn tìm gì..."
+                            value="Laptop Asus TUF">
+                        <button id="searchBtn" class="btn btn-primary fw-bold px-4" type="button"
+                            onclick="xuLyTimKiem(event)">Tìm</button>
+                    </div>
+                </form>
+                <div><a href="#" class="btn btn-danger fw-bold btn-sm">Đăng nhập / Đăng ký</a></div>
+            </div>
+        </nav>
+
+        <!-- 2. TOP BAR ĐEN (FULL WIDTH BACKGROUND) -->
+        <div
+            style="background: #0b0b15; border-bottom: 1px solid #2a2a3e; height: 50px; display: flex; align-items: center;">
+            <!-- Nội dung bên trong căn giữa 1500px -->
+            <div class="container-1500 d-flex justify-content-between h-100 align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <button
+                            class="btn btn-sm btn-outline-secondary border-0 text-white d-flex align-items-center gap-2"
+                            type="button" data-bs-toggle="dropdown">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg" alt="VN"
+                                class="flag-icon"> Tiếng Việt <i class="fa-solid fa-chevron-down"
+                                style="font-size: 10px;"></i>
+                        </button>
+                    </div>
+                    <a href="#" class="text-white text-decoration-none small fw-bold">Game news</a>
+                    <a href="#" class="text-white text-decoration-none small fw-bold">Hướng dẫn Muakey</a>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-warning text-dark rounded-pill">+ 0đ</span>
+                    <div class="position-relative text-white cursor-pointer"><i
+                            class="fa-solid fa-bag-shopping fs-5"></i><span
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="font-size: 10px;">2</span></div>
+                    <img src="../img/Avt-anime-nu-buon-3.jpg" alt="User"
+                        style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid #00e0ff;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === 3. NỘI DUNG CHÍNH (CĂN GIỮA 1500PX) === -->
+    <main class="container-1500 pt-4">
+        <div class="search-result-header">
+            <h4><i class="fa-solid fa-magnifying-glass me-2"></i>Kết quả tìm kiếm cho: <span
+                    class="text-warning">"Laptop Asus TUF"</span></h4>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-3">
+            <!-- SP 1 -->
+            <div class="col">
+                <a href="#" class="game-card h-100">
+                    <div class="game-card-img">
+                        <img src="https://product.hstatic.net/200000722513/product/pc-gaming-h510m-i5-10400f-16gb-1050ti_dbb9b32085774e1c8d55a5360980590a_large.png"
+                            alt="SP">
+                    </div>
+                    <div class="game-card-info">
+                        <div class="game-title">Laptop Asus TUF Gaming</div>
+                        <div class="game-price">21.500.000đ</div>
+                        <div style="font-size: 11px; color: #198754; margin-top: 5px;">
+                            <i class="fa-solid fa-check"></i> Sẵn hàng
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- SP 2 -->
+            <div class="col">
+                <a href="#" class="game-card h-100">
+                    <div class="game-card-img">
+                        <img src="https://product.hstatic.net/200000722513/product/pc-gaming-b660m-i5-12400f-16gb-3060-12gb_04b6c374301543789518683510009580_large.png"
+                            alt="SP">
+                    </div>
+                    <div class="game-card-info">
+                        <div class="game-title">PC Gaming Ryzen 7</div>
+                        <div class="game-price">15.900.000đ</div>
+                        <div style="font-size: 11px; color: #198754; margin-top: 5px;">
+                            <i class="fa-solid fa-check"></i> Sẵn hàng
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- SP 3 -->
+            <div class="col">
+                <a href="#" class="game-card h-100">
+                    <div class="game-card-img">
+                        <img src="https://product.hstatic.net/200000722513/product/pc-gaming-h610m-i3-12100f-8gb-1650_e5b458805f4244f7969877477589635b_large.png"
+                            alt="SP">
+                    </div>
+                    <div class="game-card-info">
+                        <div class="game-title">Màn hình LG 24"</div>
+                        <div class="game-price">3.500.000đ</div>
+                        <div style="font-size: 11px; color: #198754; margin-top: 5px;">
+                            <i class="fa-solid fa-check"></i> Sẵn hàng
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- SP 4 -->
+            <div class="col">
+                <a href="#" class="game-card h-100">
+                    <div class="game-card-img">
+                        <img src="https://via.placeholder.com/100" alt="SP">
+                    </div>
+                    <div class="game-card-info">
+                        <div class="game-title">Bàn phím cơ Akko</div>
+                        <div class="game-price">1.200.000đ</div>
+                        <div style="font-size: 11px; color: #198754; margin-top: 5px;">
+                            <i class="fa-solid fa-check"></i> Sẵn hàng
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- SP 5 -->
+            <div class="col">
+                <a href="#" class="game-card h-100">
+                    <div class="game-card-img">
+                        <img src="https://via.placeholder.com/100" alt="SP">
+                    </div>
+                    <div class="game-card-info">
+                        <div class="game-title">Chuột Logitech G502</div>
+                        <div class="game-price">900.000đ</div>
+                        <div style="font-size: 11px; color: #198754; margin-top: 5px;">
+                            <i class="fa-solid fa-check"></i> Sẵn hàng
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <button class="btn btn-warning rounded-pill px-5 fw-bold">xem thêm</button>
+        </div>
+    </main>
+
+    <!-- === 4. FOOTER (FULL WIDTH BACKGROUND) === -->
+    <footer
+        style="background-color: #0b0b15; color: #fff; padding: 40px 0; border-top: 1px solid #2a2a3e; margin-top: 40px; width: 100%;">
+        <!-- Nội dung bên trong căn giữa 1500px -->
+        <div class="container-1500">
+            <div class="row gy-4">
+                <div class="col-lg-5 col-md-6">
+                    <div class="d-flex gap-3 mb-3 fw-bold">
+                        <a href="#" class="text-white text-decoration-none">Giới thiệu</a>
+                        <a href="#" class="text-white text-decoration-none">Điều khoản dịch vụ</a>
+                        <a href="#" class="text-white text-decoration-none">Chính sách bảo mật</a>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mb-3 text-secondary">
+                        <span>Theo dõi chúng tôi trên</span>
+                        <a href="#" class="text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <div class="small text-secondary">
+                        <p class="mb-1">Hotline: <span class="text-primary">0982636800</span> (Các ngày trong tuần từ 8h
+                            đến 24h)</p>
+                        <p>Email: <a href="mailto:muakeys@gmail.com"
+                                class="text-primary text-decoration-none">muakeys@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 ms-auto text-lg-end text-md-start">
+                    <p class="fw-bold mb-2">Nhập Email để trở thành fan cứng!</p>
+                    <form class="d-flex justify-content-lg-end">
+                        <input type="email"
+                            class="form-control rounded-0 rounded-start bg-secondary bg-opacity-25 text-white border-0"
+                            placeholder="Nhập email của bạn" style="max-width: 250px;">
+                        <button class="btn btn-secondary rounded-0 rounded-end px-4 fw-bold">Theo dõi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Nút Chat -->
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <button class="btn btn-primary rounded-pill px-3 py-2 fw-bold shadow">
+            <i class="fa-solid fa-comment-dots me-2"></i> Chat ngay
+        </button>
+    </div>
+
+    <!-- Script Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function xuLyTimKiem(e) {
+            e.preventDefault();
+            const tuKhoa = document.getElementById('searchInput').value;
+        }
+    </script>
+</body>
+
+</html>

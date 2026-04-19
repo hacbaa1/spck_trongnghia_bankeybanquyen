@@ -1,0 +1,121 @@
+/* ĐỒNG BỘ MÀU TÍM VỚI WEB */
+
+.premium-card {
+    background-color: #1f2040 !important; /* Màu tím đen card web bạn */
+    border-radius: 15px !important;
+    padding: 50px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    border: none !important;
+}
+
+.premium-title {
+    color: white;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.card-inner {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+/* AVATAR XANH LÁ */
+.avatar-main {
+    width: 170px;
+    height: 170px;
+    background: #00a859 !important; /* Màu xanh lá chuẩn */
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar-main:hover { transform: scale(1.05); background-color: #00c86a; }
+.avatar-main i { font-size: 26px; margin-bottom: 5px; }
+
+/* FORM NHẬP LIỆU */
+.input-group-custom {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.icon-box i {
+    font-size: 18px;
+    color: #a0a0b0; /* Màu icon xám nhạt */
+}
+
+.input-field-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #3b3c65; /* Viền tím sáng */
+    padding-bottom: 5px;
+}
+
+.input-field-wrapper label {
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    min-width: 50px;
+    margin: 0;
+}
+
+.input-field-wrapper input {
+    background: transparent !important;
+    border: none !important;
+    color: white !important;
+    font-size: 17px;
+    width: 100%;
+    outline: none !important;
+}
+
+/* TIÊU ĐỀ NHÓM */
+.group-title-custom {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 35px 0 20px 0;
+}
+
+.group-title-custom span {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+}
+
+.sub-item { padding-left: 35px; }
+
+/* NÚT LƯU */
+.btn-save-premium {
+    background-color: #3b3c65 !important; /* Màu nút tím của web bạn */
+    color: white !important;
+    border: none !important;
+    padding: 10px 40px !important;
+    border-radius: 20px !important;
+    font-weight: bold !important;
+    font-size: 14px !important;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-save-premium:hover {
+    background-color: #4d4e80 !important;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .card-inner { flex-direction: column; align-items: center; text-align: center; }
+    .input-group-custom { flex-direction: column; }
+    .sub-item { padding-left: 0; }
+}

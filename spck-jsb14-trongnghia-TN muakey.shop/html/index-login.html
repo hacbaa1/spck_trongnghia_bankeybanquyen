@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberpunk Login | Design by AI</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="../styles/style-login.css">
+</head>
+
+<body class="all">
+  <main class="main-container">
+
+    <!-- 1. SVG EFFECT (Giữ nguyên hiệu ứng tia sét) -->
+    <svg class="svg-container">
+      <defs>
+        <filter id="turbulent-displace" colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise1" seed="1" />
+          <feOffset in="noise1" dx="0" dy="0" result="offsetNoise1">
+            <animate attributeName="dy" values="700; 0" dur="6s" repeatCount="indefinite" calcMode="linear" />
+          </feOffset>
+          <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise2" seed="1" />
+          <feOffset in="noise2" dx="0" dy="0" result="offsetNoise2">
+            <animate attributeName="dy" values="0; -700" dur="6s" repeatCount="indefinite" calcMode="linear" />
+          </feOffset>
+          <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise1" seed="2" />
+          <feOffset in="noise1" dx="0" dy="0" result="offsetNoise3">
+            <animate attributeName="dx" values="490; 0" dur="6s" repeatCount="indefinite" calcMode="linear" />
+          </feOffset>
+          <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise2" seed="2" />
+          <feOffset in="noise2" dx="0" dy="0" result="offsetNoise4">
+            <animate attributeName="dx" values="0; -490" dur="6s" repeatCount="indefinite" calcMode="linear" />
+          </feOffset>
+          <feComposite in="offsetNoise1" in2="offsetNoise2" result="part1" />
+          <feComposite in="offsetNoise3" in2="offsetNoise4" result="part2" />
+          <feBlend in="part1" in2="part2" mode="color-dodge" result="combinedNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="combinedNoise" scale="30" xChannelSelector="R"
+            yChannelSelector="B" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- 2. CARD CONTAINER -->
+    <div class="card-container">
+      <!-- Các lớp trang trí nền -->
+      <div class="inner-container">
+        <div class="border-outer">
+          <div class="main-card"></div>
+        </div>
+        <div class="glow-layer-1"></div>
+        <div class="glow-layer-2"></div>
+      </div>
+      <div class="overlay-1"></div>
+      <div class="overlay-2"></div>
+      <div class="background-glow"></div>
+
+      <!-- 3. PHẦN NỘI DUNG CHÍNH (FORM) -->
+      <!-- ID main-box dùng để xử lý JS chuyển đổi -->
+      <div class="content-container" id="main-box">
+
+        <!-- === FORM ĐĂNG NHẬP === -->
+        <div class="form-wrapper login-wrapper">
+          <div class="text-center mb-4">
+            <h2 class="fw-bold text-white title-glow">ĐĂNG NHẬP</h2>
+            <p class="text-white-50 small">Chào mừng bạn trở lại</p>
+          </div>
+
+          <form>
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control custom-input" id="loginEmail" placeholder="name@example.com">
+              <label for="loginEmail">Email</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="password" class="form-control custom-input" id="loginPass" placeholder="Password">
+              <label for="loginPass">Mật khẩu</label>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input class="form-check-input custom-check" type="checkbox" id="rememberMe">
+                <label class="form-check-label text-white-50 small" for="rememberMe">Ghi nhớ</label>
+              </div>
+              <a href="./" class="text-decoration-none text-info small">Quên mật khẩu?</a>
+            </div>
+
+            <!-- Nút xử lý Đăng Nhập -->
+            <button type="button" class="btn btn-electric w-100 py-2 fw-bold mb-3" onclick="handleLogin()">TRUY
+              CẬP</button>
+
+            <div class="text-center">
+              <span class="text-white-50 small">Chưa có tài khoản?</span>
+              <!-- Nút chuyển sang form Đăng Ký -->
+              <a href="javascript:void(0);" class="text-info fw-bold small ms-1" onclick="toggleForm()">Đăng ký ngay</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- === FORM ĐĂNG KÝ === -->
+        <div class="form-wrapper register-wrapper">
+          <div class="text-center mb-4">
+            <h2 class="fw-bold text-white title-glow">ĐĂNG KÝ</h2>
+            <p class="text-white-50 small">Tạo tài khoản mới</p>
+          </div>
+
+          <form>
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control custom-input" id="regName" placeholder="Username">
+              <label for="regName">Tên hiển thị</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control custom-input" id="regEmail" placeholder="name@example.com">
+              <label for="regEmail">Email</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="password" class="form-control custom-input" id="regPass" placeholder="Password">
+              <label for="regPass">Mật khẩu</label>
+            </div>
+
+            <!-- Nút xử lý Đăng Ký -->
+            <button type="button" class="btn btn-electric w-100 py-2 fw-bold mb-3" onclick="handleRegister()">TẠO TÀI
+              KHOẢN</button>
+
+            <div class="text-center">
+              <span class="text-white-50 small">Đã có tài khoản?</span>
+              <!-- Nút chuyển về form Đăng Nhập -->
+              <a href="javascript:void(0);" class="text-info fw-bold small ms-1" onclick="toggleForm()">Đăng nhập</a>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 4. JAVASCRIPT XỬ LÝ (Không cần Node.js) -->
+  <script>
+    // --- Hiệu ứng chuyển đổi form (Zoom In/Out) ---
+    function toggleForm() {
+      const container = document.getElementById('main-box');
+      container.classList.toggle('active');
+    }
+
+    // --- Xử lý Đăng Ký ---
+    function handleRegister() {
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const pass = document.getElementById('regPass').value;
+
+      if (!name || !email || !pass) {
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+      }
+
+      // Tạo user object
+      const user = { name: name, email: email, pass: pass };
+
+      // Lưu vào LocalStorage (Giả lập database)
+      localStorage.setItem(email, JSON.stringify(user));
+
+      // Lưu trạng thái đang đăng nhập luôn
+      localStorage.setItem('currentUser', JSON.stringify(user));
+
+      alert("Đăng ký thành công!");
+
+      // CHUYỂN TRANG
+      window.location.href = 'index.html';
+    }
+
+    // --- Xử lý Đăng Nhập ---
+    function handleLogin() {
+      const email = document.getElementById('loginEmail').value;
+      const pass = document.getElementById('loginPass').value;
+      const remember = document.getElementById('rememberMe').checked;
+
+      if (!email || !pass) {
+        alert("Vui lòng nhập Email và Mật khẩu!");
+        return;
+      }
+
+      // Tìm user trong bộ nhớ
+      const storedUserJSON = localStorage.getItem(email);
+
+      if (!storedUserJSON) {
+        alert("Email này chưa được đăng ký!");
+        return;
+      }
+
+      const storedUser = JSON.parse(storedUserJSON);
+
+      // Kiểm tra mật khẩu
+      if (pass === storedUser.pass) {
+
+        // Lưu trạng thái đăng nhập
+        localStorage.setItem('currentUser', JSON.stringify(storedUser));
+
+        // CHUYỂN TRANG
+        window.location.href = 'index.html';
+      } else {
+        alert("Mật khẩu không đúng!");
+      }
+    }
+  </script>
+</body>
+
+</html>

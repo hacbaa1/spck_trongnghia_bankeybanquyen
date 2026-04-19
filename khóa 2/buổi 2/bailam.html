@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<script>
+    /* =======================
+       BÀI 1: Viết hoa ký tự đầu mỗi từ
+    ======================= */
+    let str = "hello ni hoc javascript"
+
+    let words = str.split(" ")
+    let result1 = ""
+
+    for (let i = 0; i < words.length; i++) {
+        result1 += words[i][0].toUpperCase() + words[i].slice(1) + " "
+    }
+
+    console.log("Bài 1:", result1.trim())
+
+
+    /* =======================
+       BÀI 2: Nối và in ra hai chuỗi
+    ======================= */
+    let str1 = "hello"
+    let str2 = "world"
+
+    let result2 = str1 + " " + str2
+
+    console.log("Bài 2:", result2)
+</script>
+</body>
+</html>

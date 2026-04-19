@@ -1,0 +1,135 @@
+/* Reset + nền */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0f172a,#3b82f6, #9333ea);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Căn giữa toàn bộ */
+.container {
+    text-align: center;
+    animation: fadeIn 1.2s ease;
+}
+/* ----- KHUNG CHÍNH ----- */
+.wrap{
+    width:100%;
+    max-width:480px;
+    text-align:center;
+}
+
+/* ----- AVATAR ----- */
+.avatar{
+    width:210px;
+    height:210px;
+    border-radius:50%;
+    margin:0 auto 12px;
+    overflow:hidden;
+    border:3px solid rgba(255,255,255,0.1);
+    animation: avatarPop 1.2s ease;
+}
+@keyframes avatarPop {
+    0% { transform:scale(0.7); opacity:0; }
+    100% { transform:scale(1); opacity:1; }
+}
+.avatar img{
+    width:100%; height:100%; object-fit:cover;
+}
+
+/* Hiệu ứng sáng chạy bên trong khi hover */
+.btn::before{
+    content:"";
+    position:absolute;
+    top:0; left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg, rgba(255,255,255,0.15), transparent);
+    transition:0.4s;
+}
+.btn:hover::before{
+    left:100%;
+}
+
+.btn:hover{
+    transform:translateY(-6px) scale(1.02);
+    background:rgba(255,255,255,0.12);
+    box-shadow:0 12px 28px rgba(0,0,0,0.45);
+}
+
+/* Tên */
+.title {
+    color: white;
+    margin-top: 15px;
+    font-size: 28px;
+    animation: slideDown 1s ease;
+}
+
+/* Dòng mô tả */
+.subtitle {
+    color: #cccccc;
+    font-size: 14px;
+    margin-bottom: 25px;
+    animation: slideDown 1.3s ease;
+}
+
+/* Khung chứa link */
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 460px;
+    margin: auto;
+}
+
+/* Nút link */
+.btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+    animation: fadeIn 1.5s ease;
+}
+
+/* Hiệu ứng sáng chạy bên trong khi hover */
+.btn::before{
+    content:"";
+    position:absolute;
+    top:0; left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg, rgba(255,255,255,0.15), transparent);
+    transition:0.4s;
+}
+.btn:hover::before{
+    left:100%;
+}
+
+.btn:hover{
+    transform:translateY(-6px) scale(1.02);
+    background:rgba(255,255,255,0.12);
+    box-shadow:0 12px 28px rgba(0,0,0,0.45);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

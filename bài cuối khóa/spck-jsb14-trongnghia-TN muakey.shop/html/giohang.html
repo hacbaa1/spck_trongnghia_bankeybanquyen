@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng của bạn</title>
+    <!-- Link CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/giohang.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR ĐƠN GIẢN (Để quay về) -->
+    <nav class="navbar navbar-dark bg-transparent pt-3 px-4">
+        <a href="index.html" class="text-white text-decoration-none fw-bold">
+            <i class="fas fa-chevron-left me-2"></i> Quay lại trang chủ
+        </a>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Tiêu đề & Chọn tất cả -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex align-items-center gap-4">
+                <h2 class="cart-header-title m-0">Giỏ hàng</h2>
+                <div class="select-all-wrap">
+                    <input type="checkbox" id="checkAll" onchange="toggleCheckAll()">
+                    <label for="checkAll" class="m-0">Chọn tất cả</label>
+                </div>
+            </div>
+            <div class="text-secondary" id="countSelected">0 sản phẩm được chọn</div>
+        </div>
+
+        <div class="row">
+            <!-- CỘT TRÁI: DANH SÁCH -->
+            <div class="col-lg-8 mb-4">
+                <div class="cart-list-container">
+                    <h6 class="group-title">Sản phẩm trong giỏ</h6>
+
+                    <!-- Vùng chứa các item được render từ JS -->
+                    <div id="cartItemsWrapper">
+                        <!-- Nếu giỏ trống sẽ hiện thông báo ở đây -->
+                        <div class="text-center py-5 text-secondary">
+                            <i class="fas fa-shopping-basket fa-3x mb-3"></i>
+                            <p>Giỏ hàng chưa có sản phẩm nào</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: THANH TOÁN -->
+            <div class="col-lg-4">
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Giá gốc</span>
+                        <span id="priceOriginal">0đ</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Giảm giá</span>
+                        <span class="text-success" id="priceDiscount">0đ</span>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="total-row">
+                        <span class="total-label">Tổng tiền</span>
+                        <span class="total-value" id="priceTotal">0đ</span>
+                    </div>
+
+                    <button class="btn-checkout" onclick="thanhToan()">Thanh toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lấy dữ liệu từ localStorage
+        let gioHang = JSON.parse(localStorage.getItem('gio_hang_muakey')) || [];
+
+        // Hàm render giỏ hàng
+        function hienThiGioHang() {
+            const wrapper = document.getElementById('cartItemsWrapper');
+            if (gioHang.length === 0) {
+                wrapper.innerHTML = `
+                    <div class="text-center py-5 text-secondary">
+                        <i class="fas fa-shopping-basket fa-3x mb-3"></i>
+                        <p>Giỏ hàng trống trơn!</p>
+                        <a href="index.html" class="text-primary text-decoration-none">Đi mua sắm ngay</a>
+                    </div>`;
+                capNhatTongTien();
+                return;
+            }
+
+            let html = '';
+            gioHang.forEach((sp, index) => {
+                let thanhTien = sp.gia * sp.soLuong;
+                html += `
+                <div class="cart-item">
+                    <div class="item-checkbox">
+                        <input type="checkbox" class="product-check" data-index="${index}" onchange="capNhatTongTien()">
+                    </div>
+                    <img src="${sp.anh}" alt="Img" class="item-img">
+                    <div class="item-info">
+                        <div class="item-name">${sp.ten}</div>
+                        <div class="item-status"><i class="fas fa-truck-fast"></i> Order</div>
+                    </div>
+                    <div class="item-actions">
+                        <div class="unit-price">${formatTien(sp.gia)}</div>
+                        
+                        <div class="qty-control">
+                            <button class="btn-qty" onclick="doiSoLuong(${index}, -1)">-</button>
+                            <input type="number" class="qty-input" value="${sp.soLuong}" readonly>
+                            <button class="btn-qty" onclick="doiSoLuong(${index}, 1)">+</button>
+                        </div>
+
+                        <div class="total-item-price">${formatTien(thanhTien)}</div>
+                        
+                        <button class="btn-delete" onclick="xoaSanPham(${index})">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>`;
+            });
+            wrapper.innerHTML = html;
+        }
+
+        // Hàm định dạng tiền
+        function formatTien(n) {
+            return n.toLocaleString('vi-VN') + 'đ';
+        }
+
+        // Hàm thay đổi số lượng
+        function doiSoLuong(index, delta) {
+            if (gioHang[index].soLuong + delta < 1) return;
+
+            gioHang[index].soLuong += delta;
+            localStorage.setItem('gio_hang_muakey', JSON.stringify(gioHang));
+            hienThiGioHang();
+            capNhatTongTien();
+        }
+
+        /* --- ĐÃ SỬA: Xóa luôn không hỏi han gì nữa --- */
+        function xoaSanPham(index) {
+            gioHang.splice(index, 1);
+            localStorage.setItem('gio_hang_muakey', JSON.stringify(gioHang));
+            hienThiGioHang();
+            capNhatTongTien();
+
+            if (gioHang.length === 0) document.getElementById('checkAll').checked = false;
+        }
+
+        // Hàm chọn tất cả
+        function toggleCheckAll() {
+            const isChecked = document.getElementById('checkAll').checked;
+            const checkboxes = document.querySelectorAll('.product-check');
+            checkboxes.forEach(cb => cb.checked = isChecked);
+            capNhatTongTien();
+        }
+
+        // Hàm tính tổng tiền
+        function capNhatTongTien() {
+            const checkboxes = document.querySelectorAll('.product-check');
+            let tongTien = 0;
+            let soLuongChon = 0;
+
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    let idx = cb.getAttribute('data-index');
+                    let sp = gioHang[idx];
+                    tongTien += sp.gia * sp.soLuong;
+                    soLuongChon++;
+                }
+            });
+
+            document.getElementById('priceOriginal').innerText = formatTien(tongTien);
+            document.getElementById('priceTotal').innerText = formatTien(tongTien);
+            document.getElementById('countSelected').innerText = `${soLuongChon} sản phẩm được chọn`;
+
+            const checkAll = document.getElementById('checkAll');
+            if (checkboxes.length > 0 && soLuongChon === checkboxes.length) {
+                checkAll.checked = true;
+            } else {
+                checkAll.checked = false;
+            }
+        }
+        function thanhToan() {
+            const checkboxes = document.querySelectorAll('.product-check:checked');
+
+            if (checkboxes.length === 0) {
+                alert("Vui lòng chọn ít nhất 1 sản phẩm để thanh toán!");
+                return;
+            }
+
+            let itemsToPay = [];
+
+            checkboxes.forEach(cb => {
+                let index = cb.getAttribute('data-index');
+                // Lấy sản phẩm từ giỏ hàng gốc dựa trên index
+                itemsToPay.push(gioHang[index]);
+            });
+
+            // Lưu danh sách cần thanh toán vào localStorage
+            localStorage.setItem('items_thanh_toan', JSON.stringify(itemsToPay));
+
+            // Chuyển trang
+            window.location.href = './thanhtoan.html';
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            hienThiGioHang();
+        });
+    </script>
+    <!-- === SCRIPT XỬ LÝ CHUNG (AUTH, GIỎ HÀNG, DỊCH, TÌM KIẾM) === -->
+    <!-- Thư viện Google Dịch -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'vi',
+                includedLanguages: 'en,vi,zh-CN,ja,ko', // Các ngôn ngữ muốn dịch
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // --- CẤU HÌNH ---
+            // Giả lập trạng thái đăng nhập (Bạn đổi thành 'false' để test lúc chưa đăng nhập)
+            // Trong thực tế, cái này sẽ được set khi người dùng bấm Đăng nhập thành công
+            if (localStorage.getItem('is_login') === null) {
+                localStorage.setItem('is_login', 'true'); // Mặc định cho login để test Req 5,6
+            }
+
+            const isLogin = localStorage.getItem('is_login') === 'true';
+
+            // REQ 1 & 6: XỬ LÝ GIỎ HÀNG (SỐ LƯỢNG & ẨN HIỆN)
+            const cartIcon = document.querySelector('.cart-icon-container');
+            const cartBadge = document.querySelector('.cart-badge');
+
+            if (isLogin) {
+                // Hiện giỏ hàng
+                if (cartIcon) cartIcon.style.display = 'flex';
+
+                // Cập nhật số lượng (Dựa vào số sp trong mảng)
+                let gioHang = JSON.parse(localStorage.getItem('gio_hang_muakey')) || [];
+                if (cartBadge) cartBadge.innerText = gioHang.length;
+            } else {
+                // Ẩn giỏ hàng nếu chưa login
+                if (cartIcon) cartIcon.style.display = 'none';
+            }
+
+            // REQ 5: XỬ LÝ AVATAR & NÚT ĐĂNG NHẬP
+            const btnLogin = document.querySelector('.btn-danger[href*="index-login"]');
+            const userMenu = document.querySelector('.user-menu-wrapper');
+
+            if (isLogin) {
+                if (btnLogin) btnLogin.parentElement.style.display = 'none'; // Ẩn nút đăng nhập
+                if (userMenu) userMenu.style.display = 'block'; // Hiện Avatar
+            } else {
+                if (btnLogin) btnLogin.parentElement.style.display = 'block'; // Hiện nút đăng nhập
+                if (userMenu) userMenu.style.display = 'none'; // Ẩn Avatar
+            }
+
+            // REQ 4: CẬP NHẬT ĐIỂM SỐ (Lấy từ localStorage cập nhật bên Thanh Toán)
+            const diemDisplay = document.querySelector('.balance-pill');
+            let diemHienTai = localStorage.getItem('user_points') || 0;
+            if (diemDisplay) {
+                diemDisplay.innerText = `+ ${diemHienTai} điểm`;
+            }
+
+            // REQ 11: XỬ LÝ TÌM KIẾM
+            const formTimKiem = document.querySelector('.khung-tim-kiem');
+            if (formTimKiem) {
+                formTimKiem.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    let keyword = this.querySelector('input').value.toLowerCase();
+                    // Logic đơn giản: Nếu đang ở index thì lọc, không thì chuyển về index
+                    if (window.location.pathname.includes('index.html')) {
+                        // Lọc sản phẩm ở trang chủ
+                        let items = document.querySelectorAll('.san-pham-item');
+                        items.forEach(item => {
+                            let title = item.querySelector('.game-title').innerText.toLowerCase();
+                            if (title.includes(keyword)) {
+                                item.classList.remove('d-none');
+                                item.style.display = 'block';
+                            } else {
+                                item.classList.add('d-none');
+                                item.style.display = 'none';
+                            }
+                        });
+                    } else {
+                        // Chuyển trang (Giả lập)
+                        alert(`Đang tìm kiếm: ${keyword}. (Chức năng này cần Backend để chuyển hướng chính xác)`);
+                        window.location.href = `index.html?search=${keyword}`;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

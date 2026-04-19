@@ -1,0 +1,21 @@
+h1{
+    font-family: "Nabla", system-ui;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+        "EDPT" 100,
+        "EHLT" 12;
+}
+.custom-nav {
+    background-color: #f7dfe8; /* hồng pastel */
+}
+
+.custom-nav .nav-link,
+.custom-nav .navbar-brand {
+    color: #6a3152; /* tím đậm sang */
+}
+
+.custom-nav .nav-link:hover {
+    color: #000;
+}

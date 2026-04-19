@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>trongnghia2k10 — Links</title>
+  <style>
+    /* ====== CONFIG: chỉnh ở phần body --replaceable ====== */
+    :root{
+      --bg1: #27264f;   /* gradient start */
+      --bg2: #27264f;   /* gradient end */
+      --card-bg: rgba(255,255,255,0.04);
+      --accent: rgba(255,255,255,0.06);
+      --btn-radius: 14px;
+      --max-width: 480px;
+      --text-main: #ffffff;
+      --muted: rgba(255,255,255,0.75);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* ====== Page layout ====== */
+    html,body{
+      height:100%;
+      margin:0;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:var(--text-main);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px 16px;
+      box-sizing:border-box;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      text-align:center;
+    }
+
+    .card{
+        border-radius:18px;
+        padding:28px 20px;
+        box-shadow: 0 6px 20px #7888d199;
+    }
+
+
+    /* avatar */
+    .avatar {
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      margin:0 auto 12px;
+      overflow:hidden;
+      border:3px solid #ff000014;
+      box-shadow: 0 6px 18px rgba(11,26,50,0.45), inset 0 -6px 20px rgba(255,255,255,0.02);
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    h1{
+      margin:8px 0 6px;
+      font-size:20px;
+      line-height:1.05;
+      letter-spacing:0.2px;
+      font-weight:700;
+    }
+    p.bio{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* link buttons */
+    .links{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:8px;
+    }
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 16px;
+      border-radius:var(--btn-radius);
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:var(--text-main);
+      text-decoration:none;
+      font-weight:600;
+      font-size:15px;
+      border:1px solid rgba(255,255,255,0.04);
+      transition:transform .14s ease, box-shadow .14s ease, background .14s ease;
+      box-shadow: 0 4px 12px rgba(2,6,23,0.35);
+    }
+    .btn:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.5);
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    }
+    .btn .left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .icon{
+      width:36px; height:36px; border-radius:10px;
+      display:inline-flex; align-items:center; justify-content:center;
+      background:var(--accent);
+      font-size:16px;
+      color:var(--text-main);
+      flex:0 0 36px;
+    }
+    .label{ text-align:left; }
+    .sub{ display:block; font-size:12px; color:var(--muted); margin-top:2px; font-weight:500; }
+
+    /* small utilities row */
+    .utilities{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      margin-top:16px;
+      flex-wrap:wrap;
+    }
+    .small{
+      padding:8px 12px;
+      border-radius:12px;
+      background:transparent;
+      border:1px solid rgba(255, 0, 0, 0.04);
+      font-size:13px;
+      color:var(--muted);
+      cursor:pointer;
+    }
+
+    /* responsive tweaks */
+    @media (max-width:420px){
+      .avatar{width:96px;height:96px}
+      .btn{padding:10px 12px;font-size:14px}
+      .icon{width:32px;height:32px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <!-- ====== CONFIG (thay đổi phần này) ====== -->
+      <div class="avatar">
+        <!-- Thay src bằng avatar thật của bạn -->
+        <img id="avatarImg" src="./img/Avt-anime-nu-buon-3.png" alt="avatar">
+      </div>
+
+      <h1 id="displayName">꧁༒☬τɾσηɠηɠɧία☬༒꧂</h1>
+      <p class="bio" id="bioText">chuyên làm: ads, editor tất cả dạng video, dựng hình, 3d , 2d, VFX, phim hoạt hình, bán phần bản quyên phần mềm</p>
+      <!-- ====== END CONFIG ====== -->
+
+      <div class="links" id="linksList">
+        <!-- Mẫu nút (thay link và text bên dưới) -->
+        <a class="btn" href="https://www.youtube.com" target="_blank" rel="noopener">
+          <div class="left">
+            <div class="icon">▶</div>
+            <div class="label">
+              YouTube
+              <span class="sub">Kênh video</span>
+            </div>
+          </div>
+          <div>→</div>
+        </a>
+
+        <a class="btn" href="https://www.tiktok.com" target="_blank" rel="noopener">
+          <div class="left">
+            <div class="icon">♪</div>
+            <div class="label">
+              TikTok
+              <span class="sub">Shorts & nội dung</span>
+            </div>
+          </div>
+          <div>→</div>
+        </a>
+
+        <a class="btn" href="https://www.facebook.com" target="_blank" rel="noopener">
+          <div class="left">
+            <div class="icon">f</div>
+            <div class="label">
+              Facebook
+              <span class="sub">Facebook cá nhân</span>
+            </div>
+          </div>
+          <div>→</div>
+        </a>
+
+        <a class="btn" href="https://docs.google.com" target="_blank" rel="noopener">
+          <div class="left">
+            <div class="icon">📄</div>
+            <div class="label">
+              Giá Shop Trọng Nghĩa
+              <span class="sub">Google Docs (bảng giá)</span>
+            </div>
+          </div>
+          <div>→</div>
+        </a>
+
+        <a class="btn" href="https://discord.gg" target="_blank" rel="noopener">
+          <div class="left">
+            <div class="icon">🔊</div>
+            <div class="label">
+              Server Discord
+              <span class="sub">Tham gia server</span>
+            </div>
+          </div>
+          <div>→</div>
+        </a>
+
+        <a class="btn" href="https://wa.me/0123456789" target="_blank" rel="noopener">
+          <div class="left">
+            <div class="icon">💬</div>
+            <div class="label">
+              WhatsApp / Zalo
+              <span class="sub">Liên hệ nhanh</span>
+            </div>
+          </div>
+          <div>→</div>
+        </a>
+
+        <a class="btn" href="https://www.pinterest.com" target="_blank" rel="noopener">
+          <div class="left">
+            <div class="icon">📌</div>
+            <div class="label">
+              Pinterest
+              <span class="sub">Portfolio</span>
+            </div>
+          </div>
+          <div>→</div>
+        </a>
+
+        <a class="btn" href="https://cdn.discordapp.com/attachments/..." target="_blank" rel="noopener">
+          <div class="left">
+            <div class="icon">❤</div>
+            <div class="label">
+              Ủng hộ / CK
+              <span class="sub">Link ủng hộ</span>
+            </div>
+          </div>
+          <div>→</div>
+        </a>
+      </div>
+
+      <div class="utilities" style="margin-top:18px">
+        <button class="small" id="copyBtn">Sao chép link</button>
+        <button class="small" id="shareBtn">Chia sẻ</button>
+        <button class="small" id="editPreviewBtn">Chỉnh nhanh</button>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:rgba(255,255,255,0.6);font-size:13px;margin-top:12px">
+      Made with ❤️ — chỉnh sửa trực tiếp file này để cập nhật liên kết
+    </div>
+  </div>
+
+  <script>
+    /* ====== Quick JS (có thể sửa) ======
+       - Thay avatar, tên, bio ở đầu file
+       - Hoặc build dynamic bằng fetch JSON */
+    (function(){
+      const pageLink = location.href; // dùng khi deploy lên domain riêng
+      const copyBtn = document.getElementById('copyBtn');
+      const shareBtn = document.getElementById('shareBtn');
+      const editBtn = document.getElementById('editPreviewBtn');
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pageLink);
+          copyBtn.textContent = 'Đã sao chép!';
+          setTimeout(()=> copyBtn.textContent = 'Sao chép link', 1600);
+        } catch(e){
+          alert('Không thể sao chép tự động — copy tay: ' + pageLink);
+        }
+      });
+
+      shareBtn.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: document.title, url: pageLink });
+          } catch(e){}
+        } else {
+          alert('Trình duyệt không hỗ trợ Web Share API. Bạn có thể sao chép link.');
+        }
+      });
+
+      editBtn.addEventListener('click', () => {
+        // tiện: hướng dẫn nhanh cho người chỉnh file
+        alert('Mở file index.html -> chỉnh avatar (id avatarImg src), tên (id displayName), mô tả (id bioText), và các <a> trong #linksList để đổi link.');
+      });
+
+      // small enhancement: nếu user muốn, có thể load JSON config ở đây (no server needed)
+      // fetch('/links.json').then(...)
+
+    })();
+  </script>
+</body>
+</html>

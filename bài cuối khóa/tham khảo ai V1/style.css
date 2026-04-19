@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #0ff;
+}
+
+/* Polygon Background */
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+/* Login Box */
+.login-box {
+    width: 330px;
+    padding: 25px;
+    border: 2px solid rgba(0,255,255,0.6);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    background: rgba(0,0,0,0.4);
+    box-shadow: 0 0 20px rgba(0,255,255,0.4);
+    z-index: 5;
+}
+
+.login-box h2 {
+    text-align: center;
+    color: #0ff;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    text-align: center;
+    margin-bottom: 20px;
+    color: rgb(0, 218, 218);
+    opacity: 0.8;
+}
+
+label {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 7px 0 15px;
+    background: transparent;
+    border: 1px solid #0ff;
+    border-radius: 8px;
+    color: #0ff;
+    outline: none;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.options a {
+    color: #0ff;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    background: #0ff;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #00a8a8;
+}
+
+.register {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.register a {
+    color: #0ff;
+}

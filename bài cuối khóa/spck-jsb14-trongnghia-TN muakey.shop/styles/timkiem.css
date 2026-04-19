@@ -1,0 +1,908 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* === 1. CẤU HÌNH CHUNG & NỀN GALAXY (GIỮ NGUYÊN TỪ FILE CŨ CỦA BẠN) === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Nền Galaxy chuyển động */
+    background: linear-gradient(-45deg, #0E0A2F, #3a0ca3, #000000, #001e3c);
+    background-size: 400% 400%;
+    animation: chuyen-mau-nen 30s ease infinite;
+    min-height: 100vh;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    /* Zoom 0.8 để khớp với trang cũ của bạn */
+    zoom: 0.8;
+    padding-top: 110px;
+    /* Chừa chỗ cho 2 thanh header */
+}
+
+@keyframes chuyen-mau-nen {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* === 2. HEADER 1: NAVBAR TRẮNG (BOOTSTRAP) === */
+.navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    z-index: 1051;
+    background-color: white;
+    padding: 8px 20px !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0d6efd;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.logo-area img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #0d6efd;
+}
+
+.header-search {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 20px;
+    display: flex;
+}
+
+.header-search input {
+    width: 100%;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+}
+
+.header-search button {
+    padding: 8px 20px;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    font-weight: bold;
+}
+
+.btn-login-top {
+    background: #dc3545;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* === 3. HEADER 2: THANH ĐEN (MENU) === */
+.top-bar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    z-index: 1050;
+    background-color: #0b0b15;
+    border-bottom: 1px solid #2a2a3e;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.top-bar-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tb-left,
+.tb-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+.tb-center a {
+    color: #3b82f6;
+    margin: 0 15px;
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+.pill-money {
+    background: #232335;
+    color: #fbbf24;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+/* === 4. PHẦN TÌM KIẾM CHÍNH (SEARCH PAGE) === */
+.main-search-container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 20px;
+
+    /* min-height: 60vh;  <-- Bạn có thể xóa dòng này đi */
+
+    flex: 1;
+    /* <--- THÊM DÒNG NÀY ĐỂ ĐẨY FOOTER XUỐNG ĐÁY */
+}
+
+/* Ô TÌM KIẾM TO */
+.big-search-box {
+    display: flex;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 2px solid #0d6efd;
+    /* Viền xanh cho nổi trên nền tối */
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+}
+
+.big-search-box input {
+    flex: 1;
+    padding: 15px 20px;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    text-transform: uppercase;
+    color: #333;
+}
+
+.big-search-box button {
+    background: #5d87ff;
+    color: white;
+    border: none;
+    padding: 0 40px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.big-search-box button:hover {
+    background: #3b66d1;
+}
+
+/* LƯỚI SẢN PHẨM (5 CỘT) */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+/* THẺ SẢN PHẨM (CARD) - STYLE DARK THEME */
+.product-card {
+    background-color: rgba(20, 20, 35, 0.8);
+    /* Nền đen mờ */
+    border: 1px solid #2a2a3e;
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: #0d6efd;
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.2);
+    background-color: rgba(30, 30, 50, 0.9);
+}
+
+.p-img {
+    width: 60px;
+    height: 60px;
+    background: #2c2c2c;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.p-img i {
+    color: #888;
+    font-size: 20px;
+}
+
+.p-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.p-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.p-price {
+    color: #ff4500;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* NÚT XEM THÊM */
+.load-more-btn {
+    display: block;
+    margin: 0 auto;
+    background: #ffcc00;
+    color: black;
+    font-weight: bold;
+    padding: 12px 50px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.load-more-btn:hover {
+    background: #e6b800;
+    transform: scale(1.05);
+}
+
+/* === 5. FOOTER (CHUẨN THEO HÌNH ẢNH MỚI GỬI) === */
+footer {
+    background-color: #0b0b10;
+    /* Nền đen tối */
+    border-top: 1px solid #1f1f2e;
+    padding: 50px 0;
+    font-size: 14px;
+    color: #b0b3c8;
+    margin-top: auto;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    /* Dùng Flexbox để chia 2 bên trái phải */
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    /* Để co lại khi màn hình nhỏ */
+    gap: 40px;
+}
+
+/* === CỘT TRÁI === */
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Hàng Link: Giới thiệu - Điều khoản - Bảo mật */
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.footer-links a:hover {
+    color: #4a90e2;
+    text-decoration: underline;
+}
+
+/* Hàng Social: Theo dõi chúng tôi */
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #888;
+    /* Màu chữ xám mờ */
+}
+
+.social-icon-link {
+    font-size: 16px;
+    margin-left: 5px;
+    transition: 0.2s;
+}
+
+/* Màu riêng cho từng icon giống hình */
+.fa-facebook-f {
+    color: #1877f2;
+}
+
+.fa-tiktok {
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+}
+
+/* Hàng Hotline & Email */
+.footer-contact p {
+    margin-bottom: 8px;
+    color: #ccc;
+}
+
+.footer-contact span,
+.footer-contact a {
+    color: #0d6efd;
+    /* Màu xanh dương giống hình */
+    font-weight: 500;
+}
+
+/* === CỘT PHẢI === */
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    /* Căn lề phải */
+}
+
+.newsletter-title {
+    color: #fff;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+/* Ô nhập liệu giống hình */
+.newsletter-box {
+    display: flex;
+    background: #2b2b36;
+    /* Nền xám đen của ô nhập */
+    border-radius: 4px;
+    overflow: hidden;
+    width: 350px;
+    /* Độ dài cố định */
+}
+
+.newsletter-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 15px;
+    color: #ccc;
+    outline: none;
+    font-size: 13px;
+}
+
+.newsletter-box button {
+    background: #5f606e;
+    /* Màu xám của nút bấm */
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.newsletter-box button:hover {
+    background: #7a7b8a;
+}
+
+/* Responsive: Màn hình nhỏ thì cột phải rớt xuống dòng */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+    }
+
+    .footer-right {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .newsletter-box {
+        width: 100%;
+    }
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    z-index: 1051;
+    background-color: white;
+    padding: 8px 0 !important;
+}
+
+.anh-logo-avata {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #0d6efd;
+}
+
+.anh-logo-avata img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.khung-tim-kiem {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.khung-tim-kiem input {
+    height: 38px;
+    font-size: 14px;
+}
+
+.khung-tim-kiem button {
+    height: 38px;
+    width: 80px;
+    font-weight: 600;
+}
+
+/* TOP BAR (Thanh đen) */
+.top-bar {
+    position: fixed !important;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    z-index: 1050;
+    background-color: #0b0b15;
+    color: #ffffff;
+    border-bottom: 1px solid #2a2a3e;
+    padding-top: 0 !important;
+}
+
+.top-bar-container {
+    max-width: 1500px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left-section,
+.center-section,
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.center-section a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Ngôn ngữ */
+.lang-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #a1a1aa;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 20px;
+}
+
+.lang-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #1a1a2e;
+    min-width: 150px;
+    border-radius: 8px;
+    padding: 5px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lang-dropdown:hover .lang-content {
+    display: block;
+}
+
+/* Icon Giỏ hàng & Tiền */
+.balance-pill {
+    background-color: #232335;
+    padding: 6px 16px;
+    border-radius: 20px;
+    color: #fbbf24;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.cart-icon-container {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.cart-icon-container i {
+    font-size: 20px;
+    color: #fff;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 10px;
+}
+
+/* Avatar & Dropdown */
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 160%;
+    right: -10px;
+    width: 280px;
+    background: rgba(15, 15, 25, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    display: none;
+    flex-direction: column;
+    z-index: 1100;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-dropdown.active {
+    display: flex;
+}
+
+.dropdown-header {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    background: linear-gradient(to right, #1a1a2e, #16213e);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #00e0ff;
+}
+
+.user-name {
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    display: block;
+}
+
+.user-role {
+    color: #00e0ff;
+    font-size: 12px;
+}
+
+.dropdown-content {
+    padding: 10px;
+}
+
+.user-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    color: #b0b3c8;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.user-menu-item:hover {
+    background: rgba(0, 224, 255, 0.1);
+    color: #fff;
+}
+
+.site-footer {
+    background-color: #121028;
+    color: #ffffff;
+    padding: 40px 0;
+    font-size: 14px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-left {
+    flex: 2;
+    min-width: 320px;
+}
+
+.footer-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding-left: 0;
+    margin-bottom: 25px;
+}
+
+.footer-menu a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.footer-menu a:hover {
+    color: #6c5ce7;
+}
+
+.social-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #a0a0a0;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #b0b0b0;
+    font-size: 16px;
+}
+
+.social-icons a:hover {
+    color: #fff;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+    color: #e0e0e0;
+    line-height: 1.5;
+}
+
+.highlight {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer-right {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.subscribe-label {
+    margin-bottom: 12px;
+    font-weight: 500;
+    width: 100%;
+    max-width: 380px;
+    text-align: left;
+}
+
+.subscribe-form {
+    display: flex;
+    width: 100%;
+    max-width: 380px;
+}
+
+.subscribe-form input {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    background-color: #2e2c45;
+    color: #fff;
+    border-radius: 8px 0 0 8px;
+    outline: none;
+}
+
+.subscribe-form button {
+    padding: 0 25px;
+    border: none;
+    background-color: #5d5b6f;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.subscribe-form button:hover {
+    background-color: #75738a;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .footer-menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .footer-right {
+        align-items: flex-start;
+    }
+}
+
+.chat-widget-button {
+    position: fixed;
+    bottom: 0;
+    right: 20px;
+    background-color: #5fa5f9;
+    color: #1a1a2e;
+    padding: 12px 25px;
+    border-radius: 15px 15px 0 0;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(95, 165, 249, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.chat-widget-button:hover {
+    transform: translateY(-5px);
+}
+
+.chat-widget-button.an-di {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+.chat-popup {
+    position: fixed;
+    bottom: 60px;
+    right: 20px;
+    width: 350px;
+    background-color: #1e1e2f;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    color: #fff;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: 0.3s;
+}
+
+.chat-popup.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.popup-header h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.close-popup {
+    cursor: pointer;
+    font-size: 18px;
+    color: #a1a1aa;
+}
+
+.contact-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    background-color: #111118;
+    border: 1px solid #2a2a3e;
+    transition: 0.2s;
+}
+
+.contact-item:hover {
+    opacity: 0.9;
+    border-color: #5fa5f9;
+}

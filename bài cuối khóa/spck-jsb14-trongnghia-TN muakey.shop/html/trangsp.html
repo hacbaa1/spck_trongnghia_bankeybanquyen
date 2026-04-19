@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Sản Phẩm</title>
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="../styles/trangsp.css">
+    <!-- Bootstrap (Cho Navbar) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Animation cho sản phẩm hiện ra mượt mà -->
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Ẩn Google Translate Toolbar */
+        .goog-te-banner-frame {
+            visibility: hidden !important;
+            height: 0 !important;
+            display: none !important;
+        }
+
+        body>iframe.goog-te-banner-frame {
+            display: none !important;
+        }
+
+        body {
+            top: 0px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- === PHẦN 1: NAVBAR (THANH TRẮNG) === -->
+    <nav class="navbar bg-body-tertiary shadow-sm sticky-top">
+        <div class="container-fluid d-flex flex-nowrap align-items-center justify-content-between px-2 px-lg-4">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="../html/index.html" style="min-width: fit-content;">
+                <div class="anh-logo-avata">
+                    <img src="https://i.pinimg.com/736x/0a/53/c3/0a53c3bbe2f56a1ddac34ea04a26be98.jpg" alt="Logo">
+                </div>
+                <div class="text-logo-avata">
+                    <p class="m-0 fw-bold text-primary d-none d-lg-block">MUAKEY-TN.COM</p>
+                    <p class="m-0 fw-bold text-primary d-lg-none">MUAKEY-TN</p>
+                </div>
+            </a>
+            <!-- Tìm kiếm -->
+            <form class="d-flex mx-2 flex-grow-1 flex-lg-grow-0 ms-lg-auto khung-tim-kiem">
+                <input class="form-control me-0" type="search" placeholder="Bạn tìm gì...">
+                <button class="btn btn-primary" type="submit">Tìm</button>
+            </form>
+            <!-- Đăng nhập -->
+            <div class="flex-shrink-0">
+                <a class="btn btn-danger fw-bold btn-sm" href="#">Đăng nhập / Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- === PHẦN 2: TOP BAR (THANH ĐEN) === -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <!-- BÊN TRÁI: Ngôn ngữ -->
+            <div class="left-section">
+                <div id="google_translate_element" style="display:none"></div>
+                <div class="lang-dropdown">
+                    <button class="lang-btn" id="current-lang">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg" alt="VN"
+                            class="flag-icon">
+                        <span>Tiếng Việt</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                    </button>
+                    <div class="lang-content">
+                        <a href="javascript:void(0)"
+                            onclick="doGTranslate('vi', 'Tiếng Việt', 'https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg" alt="VN">
+                            Tiếng Việt
+                        </a>
+                        <a href="javascript:void(0)"
+                            onclick="doGTranslate('en', 'English', 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg"
+                                alt="US"> English
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ở GIỮA: Menu -->
+            <div class="center-section">
+                <a href="#">Game news</a>
+                <a href="#">Hướng dẫn Muakey</a>
+            </div>
+
+            <!-- BÊN PHẢI: Giỏ hàng & User -->
+            <div class="right-section">
+                <div class="balance-pill">+ 0đ</div>
+                <div class="cart-icon-container">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge">2</span>
+                </div>
+                <!-- User Menu Wrapper -->
+                <div class="user-menu-wrapper">
+                    <!-- Avatar tròn -->
+                    <img src="https://i.pinimg.com/736x/0a/53/c3/0a53c3bbe2f56a1ddac34ea04a26be98.jpg" alt="Avatar"
+                        class="user-avatar" id="avatarBtn">
+
+                    <!-- Menu Thả Xuống -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <img src="https://i.pinimg.com/736x/0a/53/c3/0a53c3bbe2f56a1ddac34ea04a26be98.jpg"
+                                alt="User Avatar">
+                            <div class="header-info">
+                                <span class="user-name">Khách Hàng</span>
+                                <span class="user-role">Thành viên</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-content">
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-user"></i> Trang cá nhân</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-pen-to-square"></i> Cập nhật hồ
+                                sơ</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-coins"></i> Điểm tích lũy</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-wallet"></i> Nạp tiền</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử
+                                nạp</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-download"></i> Phần mềm đã mua</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-gamepad"></i> Acc game đã mua</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-ticket"></i> Mã giảm giá</a>
+                            <div class="menu-divider"></div>
+                            <a href="#" class="user-menu-item logout-item"><i
+                                    class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === PHẦN 3: NỘI DUNG CHÍNH (BODY) === -->
+    <main class="product-container">
+        <div class="content-wrapper">
+
+            <!-- 1. SIDEBAR (DANH MỤC TRÁI) -->
+            <aside class="sidebar-filter">
+                <div class="sidebar-header">
+                    <i class="fa-solid fa-bars"></i>
+                    <span>DANH MỤC</span>
+                </div>
+                <ul class="category-list">
+                    <li class="category-item active" data-category="all">
+                        <a href="javascript:void(0)">Tất cả sản phẩm</a>
+                    </li>
+                    <li class="category-item" data-category="pc-gaming">
+                        <a href="javascript:void(0)">PC Gaming</a>
+                    </li>
+                    <li class="category-item" data-category="laptop">
+                        <a href="javascript:void(0)">Laptop Gaming</a>
+                    </li>
+                    <li class="category-item" data-category="man-hinh">
+                        <a href="javascript:void(0)">Màn hình máy tính</a>
+                    </li>
+                    <li class="category-item" data-category="linh-kien">
+                        <a href="javascript:void(0)">Linh kiện PC</a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- 2. DANH SÁCH SẢN PHẨM (BÊN PHẢI) -->
+            <div class="product-section">
+                <!-- KHUNG CHỨA SẢN PHẨM (ĐỂ TRỐNG ĐỂ JS ĐIỀN VÀO) -->
+                <div class="product-grid" id="productGrid">
+                    <!-- Sản phẩm sẽ hiện ở đây -->
+                </div>
+
+                <!-- Nút Xem Thêm -->
+                <div class="view-more-container">
+                    <button class="btn-view-more">xem thêm <i class="fa-solid fa-caret-down"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- === PHẦN 4: FOOTER === -->
+    <footer class="site-footer">
+        <div class="container-footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <ul class="footer-menu">
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Điều khoản dịch vụ</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                    </ul>
+                    <div class="social-wrapper">
+                        <span class="social-text">Theo dõi chúng tôi trên</span>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <p>Hotline: <span class="highlight">0982636800</span> (8h - 24h)</p>
+                        <p>Email: <a href="mailto:muakeys@gmail.com" class="highlight">muakeys@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <p class="subscribe-label">Nhập Email để trở thành fan cứng!</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Nhập email của bạn" required>
+                        <button type="submit">Theo dõi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- === PHẦN 5: CHAT WIDGET === -->
+    <div class="chat-widget-button" id="chatBtn"><i class="fa-solid fa-comment-dots"></i><span>Chat ngay</span></div>
+    <div class="chat-popup" id="chatPopup">
+        <div class="popup-header">
+            <h3>Liên hệ hỗ trợ</h3><i class="fa-solid fa-xmark close-popup" id="closeChat"></i>
+        </div>
+        <div class="popup-body">
+            <div class="contact-actions">
+                <a href="#" class="contact-item zalo-box"><span>Zalo</span></a>
+                <a href="#" class="contact-item phone-box"><i
+                        class="fa-solid fa-phone"></i><span>0961.657.364</span></a>
+            </div>
+            <p>Hỗ trợ các ngày trong tuần từ 8h đến 24h</p>
+        </div>
+    </div>
+
+    <!-- === THƯ VIỆN JAVASCRIPT === -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'vi', includedLanguages: 'vi,en,zh-CN', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- === JAVASCRIPT XỬ LÝ CHÍNH === -->
+<script>
+    // --- 1. XỬ LÝ GIAO DIỆN CHUNG (DROPDOWN, CHAT) ---
+    // Dropdown Ngôn ngữ
+    const dropdown = document.querySelector('.lang-dropdown');
+    const langBtn = document.getElementById('current-lang');
+    if (dropdown && langBtn) {
+        langBtn.addEventListener('click', (e) => { e.stopPropagation(); dropdown.classList.toggle('show'); });
+        document.addEventListener('click', (e) => { if (!dropdown.contains(e.target)) dropdown.classList.remove('show'); });
+    }
+
+    // Dropdown User
+    const avatarBtn = document.getElementById('avatarBtn');
+    const userDropdown = document.getElementById('userDropdown');
+    if (avatarBtn && userDropdown) {
+        avatarBtn.addEventListener('click', (e) => { e.stopPropagation(); userDropdown.classList.toggle('active'); });
+        document.addEventListener('click', (e) => { if (!userDropdown.contains(e.target)) userDropdown.classList.remove('active'); });
+    }
+
+    // Chat Widget
+    const chatBtn = document.getElementById('chatBtn');
+    const chatPopup = document.getElementById('chatPopup');
+    const closeChat = document.getElementById('closeChat');
+    if (chatBtn) chatBtn.onclick = () => { chatPopup.classList.add('show'); chatBtn.classList.add('an-di'); }
+    if (closeChat) closeChat.onclick = () => { chatPopup.classList.remove('show'); chatBtn.classList.remove('an-di'); }
+
+    // Google Translate Cookie
+    function doGTranslate(langCode, langName, flagUrl) {
+        const btn = document.getElementById('current-lang');
+        if (btn) btn.innerHTML = `<img src="${flagUrl}" class="flag-icon"> <span>${langName}</span> <i class="fa-solid fa-chevron-down" style="font-size:10px"></i>`;
+        const domain = window.location.hostname;
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + domain;
+        if (langCode === 'vi') { location.reload(); return; }
+        document.cookie = "googtrans=/vi/" + langCode + "; path=/;";
+        document.cookie = "googtrans=/vi/" + langCode + "; path=/; domain=" + domain;
+        location.reload();
+    }
+
+    // --- 2. DATA SẢN PHẨM ---
+    const products = [
+        {
+            id: 1,
+            category: "pc-gaming",
+            img: "https://product.hstatic.net/200000722513/product/pc-gaming-h510m-i5-10400f-16gb-1050ti_dbb9b32085774e1c8d55a5360980590a_large.png",
+            name: "HHPC GAMING I5 12400F | 16G | NVIDIA RTX 3060 12G",
+            oldPrice: "20.000.000đ",
+            price: "19.710.000 ₫",
+            discount: "-1%"
+        },
+        {
+            id: 2,
+            category: "laptop",
+            img: "https://product.hstatic.net/200000722513/product/pc-gaming-b660m-i5-12400f-16gb-3060-12gb_04b6c374301543789518683510009580_large.png",
+            name: "LAPTOP ACER NITRO 5 GAMING",
+            oldPrice: "25.000.000đ",
+            price: "22.500.000 ₫",
+            discount: "-10%"
+        },
+        {
+            id: 3,
+            category: "man-hinh",
+            img: "https://product.hstatic.net/200000722513/product/pc-gaming-h610m-i3-12100f-8gb-1650_e5b458805f4244f7969877477589635b_large.png",
+            name: "MÀN HÌNH LG 24 INCH 144HZ IPS",
+            oldPrice: "4.000.000đ",
+            price: "3.500.000 ₫",
+            discount: "-12%"
+        },
+        {
+            id: 4,
+            category: "pc-gaming",
+            img: "https://product.hstatic.net/200000722513/product/pc-gaming-b760m-i5-13400f-32gb-4060ti_c586616422d34a499120650906236966_large.jpg",
+            name: "PC ULTRA GAMING I5 13400F | RTX 4060 Ti",
+            oldPrice: "30.000.000đ",
+            price: "25.500.000 ₫",
+            discount: "-15%"
+        },
+        {
+            id: 5,
+            category: "pc-gaming",
+            img: "https://product.hstatic.net/200000722513/product/pc-gaming-h510m-i5-10400f-16gb-1050ti_dbb9b32085774e1c8d55a5360980590a_large.png",
+            name: "PC GAMING H510M | I5 11400F | 16GB RAM",
+            oldPrice: "12.500.000đ",
+            price: "12.250.000 ₫",
+            discount: "-2%"
+        }
+    ];
+
+    // --- 3. HÀM HIỂN THỊ SẢN PHẨM (ĐÃ NÂNG CẤP) ---
+    const productGrid = document.getElementById('productGrid');
+    const viewMoreBtn = document.querySelector('.view-more-container'); // Lấy nút xem thêm
+
+    function renderProducts(filterCategory = 'all') {
+        if (!productGrid) return; // Kiểm tra lỗi
+        productGrid.innerHTML = ''; 
+
+        // Lọc sản phẩm
+        const filteredProducts = filterCategory === 'all' 
+            ? products 
+            : products.filter(p => p.category === filterCategory);
+
+        // === KIỂM TRA RỖNG ===
+        if (filteredProducts.length === 0) {
+            // Không có sản phẩm -> Hiện thông báo + Ẩn nút xem thêm
+            productGrid.innerHTML = `<div class="empty-message">Hiện tại mục này chưa có sản phẩm</div>`;
+            if(viewMoreBtn) viewMoreBtn.style.display = 'none';
+        } else {
+            // Có sản phẩm -> Hiện nút xem thêm
+            if(viewMoreBtn) viewMoreBtn.style.display = 'flex';
+
+            // Duyệt và render
+            filteredProducts.forEach(p => {
+                const html = `
+                    <div class="product-card fade-in">
+                        <div class="card-inner">
+                            <div class="card-image" onclick="goToDetail('${p.id}')" style="cursor: pointer;">
+                                <img src="${p.img}" alt="${p.name}">
+                            </div>
+                            <div class="card-info">
+                                <div class="price-row-top">
+                                    <span class="old-price">${p.oldPrice}</span>
+                                    <span class="discount-badge">${p.discount}</span>
+                                </div>
+                                <div class="price-row-main">
+                                    <span class="current-price">${p.price}</span>
+                                    <i class="fa-solid fa-fan flower-icon"></i>
+                                </div>
+                                <h3 class="product-title" onclick="goToDetail('${p.id}')" style="cursor: pointer;">
+                                    ${p.name}
+                                </h3>
+                                <div class="card-bottom">
+                                    <div class="status">
+                                        <i class="fa-regular fa-circle-check"></i>
+                                        <span>Sẵn hàng</span>
+                                    </div>
+                                    <button class="add-cart-btn" onclick="addToCart('${p.name}')">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productGrid.innerHTML += html;
+            });
+        }
+    }
+
+    // --- 4. CÁC HÀM SỰ KIỆN ---
+    function goToDetail(id) {
+        window.location.href = `chitiet.html?id=${id}`; 
+    }
+
+    function addToCart(name) {
+        // alert("Đã thêm: " + name + " vào giỏ hàng!"); // Đã tắt thông báo
+        console.log("Đã click thêm: " + name); 
+    }
+
+    // --- 5. XỬ LÝ CLICK DANH MỤC ---
+    const categoryButtons = document.querySelectorAll('.category-item');
+
+    categoryButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+            // Xử lý active nút
+            const oldActive = document.querySelector('.category-item.active');
+            if(oldActive) oldActive.classList.remove('active');
+            this.classList.add('active');
+
+            // Lấy category và render lại
+            const selectedCategory = this.getAttribute('data-category');
+            renderProducts(selectedCategory);
+        });
+    });
+
+    // Chạy lần đầu
+    renderProducts('all');
+
+</script>
+
+</body>
+
+</html>

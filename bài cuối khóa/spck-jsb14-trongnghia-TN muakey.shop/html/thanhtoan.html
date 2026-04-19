@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giao diện Thanh toán | MUAKEY-TN</title>
+
+    <!-- Link Bootstrap 5 (Cần thiết cho Navbar bạn vừa thêm) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Link Icon (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Link đến file CSS tùy chỉnh -->
+    <link rel="stylesheet" href="../styles/thanhtoan.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR (Đoạn code bạn yêu cầu thêm) -->
+    <nav class="navbar bg-body-tertiary shadow-sm sticky-top">
+        <div class="container-fluid d-flex flex-nowrap align-items-center justify-content-between px-2 px-lg-4">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="../html/index.html"
+                style="min-width: fit-content;">
+                <div class="anh-logo-avata">
+                    <!-- Ảnh logo (Nếu chưa có ảnh sẽ hiện khung viền) -->
+                    <img src="../img/Avt-anime-nu-buon-3.jpg" alt="Logo"
+                        onerror="this.src='https://via.placeholder.com/50'">
+                </div>
+                <div class="text-logo-avata">
+                    <p class="m-0 fw-bold text-primary d-none d-lg-block">MUAKEY-TN.COM</p>
+                    <p class="m-0 fw-bold text-primary d-lg-none">MUAKEY-TN</p>
+                </div>
+            </a>
+            <form class="d-flex mx-2 flex-grow-1 flex-lg-grow-0 ms-lg-auto khung-tim-kiem">
+                <input class="form-control me-0" type="search" placeholder="Bạn tìm gì...">
+                <button class="btn btn-primary" type="submit">Tìm</button>
+            </form>
+            <div class="flex-shrink-0">
+                <a class="btn btn-danger fw-bold btn-sm" href="../html/index-login.html">Đăng nhập</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="payment-grid-container">
+        <!-- CỘT 1: Phương thức thanh toán -->
+        <div class="payment-methods">
+            <h2 class="section-title">phương thức thanh toán</h2>
+
+            <!-- Nút 1: Số dư (Thêm id và onclick) -->
+            <div class="method-item active" id="btn-balance" onclick="doiPhuongThuc('balance')">
+                <div class="icon-box"><i class="fa-solid fa-wallet"></i></div>
+                <div class="info-box">
+                    <h3>bằng số dư</h3>
+                    <p style="color: #4cd137;">không mất phí</p>
+                </div>
+            </div>
+
+            <!-- Nút 2: Ngân hàng -->
+            <div class="method-item" id="btn-bank" onclick="doiPhuongThuc('bank')">
+                <div class="icon-box"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="info-box">
+                    <h3>tài khoản ngân hàng</h3>
+                    <p style="color: #4cd137;">không mất phí</p>
+                </div>
+            </div>
+
+            <!-- Nút 3: Thẻ cào -->
+            <div class="method-item" id="btn-card" onclick="doiPhuongThuc('card')">
+                <div class="icon-box"><i class="fa-solid fa-ticket"></i></div>
+                <div class="info-box">
+                    <h3>thẻ cào</h3>
+                    <p style="color: #ffbe76;">phí giao dịch: 12.6% ~ 18.6%</p>
+                </div>
+            </div>
+
+            <!-- Nút 4: Điểm -->
+            <div class="method-item" id="btn-point" onclick="doiPhuongThuc('point')">
+                <div class="icon-box"><i class="fa-solid fa-coins"></i></div>
+                <div class="info-box">
+                    <h3>thanh toán bằng điểm</h3>
+                    <p style="color: #4cd137;">không mất phí</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CỘT 2: Thông báo (Giữa) -->
+        <div class="middle-panel">
+
+            <!-- 1. GIAO DIỆN SỐ DƯ (Mặc định hiện) -->
+            <div id="content-balance" class="payment-content">
+                <div class="alert-box">
+                    <div style="margin-bottom: 5px; font-weight: bold; text-transform: uppercase;">BẰNG SỐ DƯ</div>
+                    <div class="alert-content">
+                        <div class="warning-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div>
+                            <div class="red-text">Bạn phải trả: <span class="amount-pay-display">42.500đ</span></div>
+                            <div class="small-text">
+                                (Số dư không đủ, vui lòng nạp thêm tiền. Đi đến trang <a href="#"
+                                    class="link-add-fund">Nạp tiền</a>)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 2. GIAO DIỆN NGÂN HÀNG (Mặc định ẩn) -->
+            <div id="content-bank" class="payment-content" style="display: none;">
+
+                <!-- BOX 1: MÃ QR (ĐÃ CHỈNH TO LÊN) -->
+                <div class="alert-box">
+                    <div style="margin-bottom: 5px; font-weight: bold; text-transform: uppercase;">CHUYỂN KHOẢN NGÂN
+                        HÀNG</div>
+                    <div class="alert-content" style="display: block; text-align: center;">
+                        <!-- Đã sửa max-width thành 300px cho BỰ -->
+                        <img src="https://img.vietqr.io/image/MB-0392277345-compact2.png?amount=42500&addInfo=ThanhToanDonHang"
+                            alt="QR Code"
+                            style="max-width: 300px; width: 100%; border-radius: 10px; border: 2px solid white;">
+
+                        <div class="mt-3 text-white" style="font-size: 18px; font-weight: bold;">Quét mã QR để thanh
+                            toán</div>
+                        <div class="small-text mt-1">Nội dung: <b style="color: #ffeb3b; font-size: 16px;">MUA DON HANG
+                                123</b></div>
+                    </div>
+                </div>
+
+                <!-- BOX 2: Ô MỚI - LƯU Ý KHÔNG THU LẺ (NẰM DƯỚI) -->
+                <div class="alert-box" style="margin-top: 15px;"> <!-- margin-top để tách ra xíu -->
+                    <div style="margin-bottom: 5px; font-weight: bold; text-transform: uppercase; color: #ffbe76;">
+                        LƯU Ý QUAN TRỌNG
+                    </div>
+                    <div class="alert-content">
+                        <!-- Icon cảnh báo -->
+                        <div class="warning-icon" style="color: #ffbe76;"><i
+                                class="fa-solid fa-triangle-exclamation"></i></div>
+
+                        <!-- Nội dung chữ -->
+                        <div>
+                            <div class="red-text" style="color: #fff; font-size: 16px;">
+                                Chỉ thanh toán mệnh giá chẵn: <b style="color: #4cd137;">10k, 20k, 30k...</b>
+                            </div>
+                            <div class="small-text"
+                                style="color: #ff4747; font-weight: bold; font-size: 14px; margin-top: 5px;">
+                                KHÔNG THU TIỀN LẺ (VÍ DỤ: 12.500đ, 1.200đ...)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- 3. GIAO DIỆN THẺ CÀO (Mặc định ẩn) -->
+            <div id="content-card" class="payment-content" style="display: none;">
+                <div class="alert-box">
+                    <div style="margin-bottom: 15px; font-weight: bold; text-transform: uppercase;">NẠP THẺ CÀO AUTO
+                    </div>
+                    <!-- Form nhập thẻ -->
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <select class="form-control"
+                            style="background: #121520; color: white; border: 1px solid #2d3655; padding: 10px; border-radius: 5px;">
+                            <option>-- Chọn loại thẻ --</option>
+                            <option>Viettel</option>
+                            <option>Vinaphone</option>
+                            <option>Mobifone</option>
+                            <option style="color: #4cd137; font-weight: bold;">Thẻ Garena (Miễn phí)</option>
+                        </select>
+                        <input type="text" placeholder="Mã thẻ"
+                            style="background: #121520; color: white; border: 1px solid #2d3655; padding: 10px; border-radius: 5px;">
+                        <input type="text" placeholder="Số Seri"
+                            style="background: #121520; color: white; border: 1px solid #2d3655; padding: 10px; border-radius: 5px;">
+                    </div>
+                    <div class="small-text mt-2" style="color: #ffbe76;">Lưu ý: Chọn sai mệnh giá sẽ bị phạt 50% thực
+                        nhận.</div>
+                </div>
+            </div>
+            <!-- 2. Ở CỘT GIỮA (PHẦN THANH TOÁN BẰNG ĐIỂM) -->
+            <div id="content-point" class="payment-content" style="display: none;">
+                <div class="alert-box">
+                    <div style="margin-bottom: 5px; font-weight: bold; text-transform: uppercase;">THANH TOÁN BẰNG ĐIỂM
+                    </div>
+                    <div class="alert-content">
+                        <div class="warning-icon" style="color: #4cd137;"><i class="fa-solid fa-coins"></i></div>
+                        <div>
+                            <!-- Đoạn này nằm trong div id="content-point" -->
+                            <div class="red-text" style="color: #4cd137;">
+                                Tổng điểm cần thanh toán là: <span id="hien-thi-diem">0</span> điểm
+                            </div>
+
+                            <div class="small-text">
+                                Điểm hiện tại của bạn: <b>0 điểm</b><br>
+                                (Bạn không đủ điểm để đổi quà này)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Box BẠN ĐÃ MUA (Sẽ hiện khi JS kích hoạt) -->
+            <div class="success-box" id="promo-box">
+                <div style="margin-bottom: 5px; font-weight: bold; text-transform: uppercase;">BẠN ĐÃ MUA</div>
+                <div class="success-content">
+                    <div class="cart-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <div class="promo-text">
+                        bạn đã mua: "<span id="display-qty">0</span> sản phẩm của khách mua"<br>
+                        chúc mừng bạn đã có mã giảm giá: "<span class="highlight-code" id="random-code">...</span>"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột 3: Giỏ hàng -->
+        <div class="cart-sidebar">
+            <div id="product-list">
+                <!-- Sản phẩm 1 -->
+                <div class="product-item">
+                    <div class="prod-img"><i class="fa-brands fa-steam"></i></div>
+                    <div class="prod-info">
+                        10.000 VNĐ Steam Wallet Gift Card Có Sẵn<br>
+                        SL: <span class="item-qty">1</span>
+                    </div>
+                    <div class="prod-price">16.500đ</div>
+                </div>
+            </div>
+
+            <!-- === [MỚI] Ô NHẬP MÃ GIẢM GIÁ (Vị trí mũi tên đỏ) === -->
+            <div class="discount-input-group mt-3" style="display: flex; gap: 5px;">
+                <input type="text" id="input-voucher" placeholder="Nhập mã giảm giá..."
+                    style="flex: 1; background: #121520; border: 1px solid #2d3655; color: white; padding: 8px; border-radius: 6px; outline: none;">
+                <button onclick="apDungMaGiamGia()"
+                    style="background: #0d6efd; color: white; border: none; padding: 0 15px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+                    Áp dụng
+                </button>
+            </div>
+            <!-- Dòng thông báo lỗi/thành công -->
+            <div id="voucher-message" style="font-size: 12px; margin-top: 5px; height: 18px;"></div>
+            <!-- ==================================================== -->
+
+            <div class="summary">
+                <div class="summary-row"><span>Giá gốc</span> <span>0đ</span></div>
+                <div class="summary-row"><span>Giảm giá</span> <span class="text-success">0đ</span></div>
+                <!-- Dòng này sẽ hiện tiền giảm -->
+                <div class="summary-row total-row">
+                    <span>Tổng tiền</span>
+                    <span>0đ</span>
+                </div>
+            </div>
+            <button class="btn-checkout">THANH TOÁN</button>
+            <div style="font-size: 10px; margin-top: 10px; color: #888; text-align: center;">
+                Bằng cách bấm Thanh toán, tôi đồng ý với <br>Điều khoản sử dụng và Chính sách riêng tư.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- 1. KHỞI TẠO DỮ LIỆU ---
+        let itemsThanhToan = JSON.parse(localStorage.getItem('items_thanh_toan')) || [];
+        let tongTienHang = 0;
+        let tongSoLuong = 0;
+        let tienGiamGia = 0; // Biến lưu tiền được giảm
+
+        // --- QUAN TRỌNG: DANH SÁCH MÃ CŨ (CHỈ NHỮNG MÃ NÀY MỚI DÙNG ĐƯỢC) ---
+        // Tôi đã XÓA mã KCDX6901 đi, nên mã mới sinh ra sẽ không dùng được ngay
+        const DANH_SACH_MA_CU = {
+            'MUAHE': 10000,    // Giảm 10k
+            'VIP': 50000,      // Giảm 50k
+            'NAMMOI': 20000    // Giảm 20k
+        };
+
+        // --- 2. RENDER GIAO DIỆN ---
+        function renderOrderItems() {
+            const listContainer = document.getElementById('product-list');
+            listContainer.innerHTML = '';
+            tongTienHang = 0;
+            tongSoLuong = 0;
+
+            if (itemsThanhToan.length === 0) {
+                listContainer.innerHTML = '<div class="text-center" style="color:#aaa; padding:20px;">Chưa có sản phẩm nào</div>';
+                capNhatGiaoDienGia();
+                return;
+            }
+
+            itemsThanhToan.forEach(item => {
+                let thanhTien = item.gia * item.soLuong;
+                tongTienHang += thanhTien;
+                tongSoLuong += item.soLuong;
+
+                let html = `
+            <div class="product-item">
+                <div class="prod-img">
+                    <img src="${item.anh}" style="width:100%; height:100%; object-fit:cover; border-radius:4px;">
+                </div>
+                <div class="prod-info">
+                    ${item.ten}<br>
+                    SL: <span class="item-qty">${item.soLuong}</span>
+                </div>
+                <div class="prod-price">${item.gia.toLocaleString('vi-VN')}đ</div>
+            </div>`;
+                listContainer.innerHTML += html;
+            });
+
+            // Mặc định chọn thanh toán số dư khi mới vào
+            capNhatGiaoDienGia();
+
+            // Tính điểm thưởng cho đơn này (để hiện thông báo tặng quà)
+            let diemThuongDuKien = Math.floor(tongSoLuong / 2) * 10;
+            checkPromoBox(diemThuongDuKien);
+        }
+
+        // --- 3. LOGIC NHẬP MÃ GIẢM GIÁ ---
+        function apDungMaGiamGia() {
+            // Nếu đang chọn chế độ thanh toán bằng điểm thì không cho nhập mã (để tránh cộng dồn loạn)
+            if (document.getElementById('btn-point').classList.contains('active-method')) {
+                alert("Vui lòng chọn phương thức thanh toán khác để dùng Voucher!");
+                return;
+            }
+
+            const input = document.getElementById('input-voucher');
+            const msg = document.getElementById('voucher-message');
+            const code = input.value.trim().toUpperCase();
+
+            if (DANH_SACH_MA_CU.hasOwnProperty(code)) {
+                // Mã có trong danh sách cũ -> DÙNG ĐƯỢC
+                tienGiamGia = DANH_SACH_MA_CU[code];
+                msg.innerHTML = `<span style="color: #4cd137;">Áp dụng mã ${code} thành công!</span>`;
+            } else {
+                // Mã mới sinh ra (hoặc mã bậy) -> KHÔNG DÙNG ĐƯỢC
+                tienGiamGia = 0;
+                msg.innerHTML = `<span style="color: #ff4747;">Mã này chưa được kích hoạt hoặc không tồn tại!</span>`;
+            }
+
+            capNhatGiaoDienGia();
+        }
+
+        // --- 4. LOGIC THANH TOÁN BẰNG ĐIỂM (CỨ 20đ = 10K) ---
+        function kichHoatThanhToanDiem() {
+            // Lấy điểm hiện có của khách (Giả sử trong localStorage)
+            // Nếu chưa có thì giả bộ cho 50 điểm để test
+            let diemHienCo = parseInt(localStorage.getItem('user_points'));
+            if (isNaN(diemHienCo)) { diemHienCo = 50; localStorage.setItem('user_points', 50); }
+
+            // Tính toán quy đổi: 20 điểm = 10.000đ
+            // Công thức: (Điểm / 20) * 10000 (Lấy phần nguyên)
+            let soLanDoi = Math.floor(diemHienCo / 20);
+            let tienQuyDoi = soLanDoi * 10000;
+
+            // Cập nhật giao diện bên Cột Giữa (Thông báo điểm)
+            const contentPoint = document.getElementById('content-point');
+            if (contentPoint) {
+                let htmlDiem = `
+            <div class="alert-box">
+                <div style="margin-bottom: 5px; font-weight: bold; text-transform: uppercase; color:#4cd137;">THANH TOÁN BẰNG ĐIỂM</div>
+                <div class="alert-content">
+                    <div class="warning-icon" style="color: #4cd137;"><i class="fa-solid fa-coins"></i></div>
+                    <div>
+                        <div style="color: white; font-size: 14px;">
+                            Bạn đang có: <b style="color:yellow; font-size:16px;">${diemHienCo} điểm</b>
+                        </div>
+                        <div class="small-text" style="color:#aaa;">
+                            Tỷ lệ quy đổi: 20 điểm = 10.000đ
+                        </div>
+                        <div class="mt-2" style="border-top:1px solid #444; padding-top:5px; color: #4cd137; font-weight:bold;">
+                            Được giảm: ${tienQuyDoi.toLocaleString('vi-VN')}đ
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+                contentPoint.innerHTML = htmlDiem;
+            }
+
+            // Áp dụng mức giảm giá này vào tổng tiền
+            tienGiamGia = tienQuyDoi;
+
+            // Xóa thông báo voucher bên phải (vì đang dùng điểm)
+            document.getElementById('input-voucher').value = "";
+            document.getElementById('voucher-message').innerHTML = "<span style='color:yellow'>Đang áp dụng đổi điểm tích lũy</span>";
+
+            capNhatGiaoDienGia();
+        }
+
+        // --- 5. CẬP NHẬT TIỀN RA GIAO DIỆN ---
+        function capNhatGiaoDienGia() {
+            let tongThanhToan = tongTienHang - tienGiamGia;
+            if (tongThanhToan < 0) tongThanhToan = 0;
+
+            // Cập nhật Cột phải
+            let summaryRows = document.querySelectorAll('.summary-row span:last-child');
+            if (summaryRows.length >= 3) {
+                summaryRows[0].innerText = tongTienHang.toLocaleString('vi-VN') + 'đ';
+                summaryRows[1].innerText = '-' + tienGiamGia.toLocaleString('vi-VN') + 'đ';
+                summaryRows[2].innerText = tongThanhToan.toLocaleString('vi-VN') + 'đ';
+            }
+
+            // Cập nhật số tiền đỏ ở Cột giữa
+            const amountPayDisplay = document.querySelector('.amount-pay-display');
+            if (amountPayDisplay) amountPayDisplay.innerText = tongThanhToan.toLocaleString('vi-VN') + 'đ';
+        }
+
+        // --- 6. HÀM CHUYỂN TAB THANH TOÁN ---
+        function doiPhuongThuc(type) {
+            // Ẩn hết nội dung cũ
+            document.querySelectorAll('.payment-content').forEach(d => d.style.display = 'none');
+            document.querySelectorAll('.method-item').forEach(b => b.classList.remove('active-method'));
+
+            // Hiện nội dung mới
+            let content = document.getElementById('content-' + type);
+            let btn = document.getElementById('btn-' + type);
+            if (content) content.style.display = 'block';
+            if (btn) btn.classList.add('active-method');
+
+            // LOGIC RIÊNG CHO TỪNG LOẠI
+            if (type === 'point') {
+                // Nếu chọn "Thanh toán bằng điểm" -> Tính tiền theo điểm
+                kichHoatThanhToanDiem();
+            } else {
+                // Nếu chọn loại khác (Số dư, Ngân hàng...) -> Reset giảm giá điểm, trả về 0
+                // (Trừ khi đã nhập mã voucher hợp lệ thì giữ nguyên voucher)
+                const inputVoucher = document.getElementById('input-voucher').value;
+                if (!DANH_SACH_MA_CU.hasOwnProperty(inputVoucher)) {
+                    tienGiamGia = 0; // Reset nếu không có mã voucher xịn
+                    document.getElementById('voucher-message').innerHTML = "";
+                } else {
+                    // Nếu đang có mã voucher xịn thì giữ nguyên
+                    tienGiamGia = DANH_SACH_MA_CU[inputVoucher];
+                }
+                capNhatGiaoDienGia();
+            }
+        }
+
+        // --- 7. LOGIC QUÀ TẶNG (MÃ MỚI - CHỈ ĐỂ LƯU) ---
+        function checkPromoBox(diem) {
+            const promoBox = document.getElementById('promo-box');
+            const promoTextDiv = document.querySelector('.promo-text');
+
+            if (tongSoLuong > 0) {
+                promoBox.style.display = 'block';
+
+                let htmlNoiDung = `
+                Bạn đang mua: <span style="color:yellow; font-weight:bold">${tongSoLuong}</span> sản phẩm.<br>
+                Hoàn thành đơn này bạn sẽ nhận được: <span style="color:#4cd137; font-weight:bold">+${diem} Điểm</span>
+            `;
+
+                if (tongSoLuong >= 2) {
+                    // Logic chống F5: Lấy mã từ Session
+                    let code = sessionStorage.getItem('current_session_code');
+                    if (!code) {
+                        code = generateRandomCode(8);
+                        sessionStorage.setItem('current_session_code', code);
+                        luuMaVaoKho(code);
+                    }
+
+                    htmlNoiDung += `
+                <div class="mt-2">
+                    Mã giảm giá tặng kèm: 
+                    <div class="code-wrapper">
+                        <span class="highlight-code" id="code-value">${code}</span>
+                        <button class="btn-copy" onclick="copyToClipboard('${code}')" title="Sao chép">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>`;
+                }
+                promoTextDiv.innerHTML = htmlNoiDung;
+            } else {
+                promoBox.style.display = 'none';
+            }
+        }
+
+        // Các hàm phụ trợ
+        function luuMaVaoKho(code) {
+            let danhSachMa = JSON.parse(localStorage.getItem('my_vouchers')) || [];
+            if (!danhSachMa.some(v => v.code === code)) {
+                danhSachMa.push({ code: code, date: new Date().toLocaleDateString(), status: 'Chưa dùng' });
+                localStorage.setItem('my_vouchers', JSON.stringify(danhSachMa));
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            let btn = document.querySelector('.btn-copy');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+            btn.style.background = '#198754';
+            setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i>'; btn.style.background = '#0d6efd'; }, 2000);
+        }
+
+        function generateRandomCode(length) {
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) result += characters.charAt(Math.floor(Math.random() * characters.length));
+            return result;
+        }
+
+        // --- 8. NÚT THANH TOÁN ---
+        const btnThanhToan = document.querySelector('.cart-sidebar .btn-checkout');
+        if (btnThanhToan) {
+            btnThanhToan.onclick = function () {
+                // Cộng điểm mới vào kho
+                let diemHienCo = parseInt(localStorage.getItem('user_points')) || 0;
+                // Nếu hồi nãy đã dùng điểm để thanh toán thì phải trừ đi
+                if (document.getElementById('btn-point').classList.contains('active-method')) {
+                    let soLanDoi = Math.floor(diemHienCo / 20);
+                    diemHienCo = diemHienCo - (soLanDoi * 20); // Trừ điểm đã dùng
+                }
+
+                // Cộng điểm mới từ đơn hàng này
+                let diemCongThem = Math.floor(tongSoLuong / 2) * 10;
+                let tongDiemMoi = diemHienCo + diemCongThem;
+
+                localStorage.setItem('user_points', tongDiemMoi);
+
+                // Xóa mã session để lần sau mua có mã mới
+                sessionStorage.removeItem('current_session_code');
+
+                alert(`Thanh toán thành công! \nBạn nhận được: ${diemCongThem} điểm.\nTổng điểm hiện tại: ${tongDiemMoi}`);
+                window.location.href = "../html/index.html";
+            }
+        }
+
+        // CHẠY KHI VÀO TRANG
+        document.addEventListener("DOMContentLoaded", function () {
+            renderOrderItems();
+            doiPhuongThuc('balance');
+        });
+    </script>
+    <!-- === SCRIPT XỬ LÝ CHUNG (AUTH, GIỎ HÀNG, DỊCH, TÌM KIẾM) === -->
+    <!-- Thư viện Google Dịch -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'vi',
+                includedLanguages: 'en,vi,zh-CN,ja,ko', // Các ngôn ngữ muốn dịch
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // --- CẤU HÌNH ---
+            // Giả lập trạng thái đăng nhập (Bạn đổi thành 'false' để test lúc chưa đăng nhập)
+            // Trong thực tế, cái này sẽ được set khi người dùng bấm Đăng nhập thành công
+            if (localStorage.getItem('is_login') === null) {
+                localStorage.setItem('is_login', 'true'); // Mặc định cho login để test Req 5,6
+            }
+
+            const isLogin = localStorage.getItem('is_login') === 'true';
+
+            // REQ 1 & 6: XỬ LÝ GIỎ HÀNG (SỐ LƯỢNG & ẨN HIỆN)
+            const cartIcon = document.querySelector('.cart-icon-container');
+            const cartBadge = document.querySelector('.cart-badge');
+
+            if (isLogin) {
+                // Hiện giỏ hàng
+                if (cartIcon) cartIcon.style.display = 'flex';
+
+                // Cập nhật số lượng (Dựa vào số sp trong mảng)
+                let gioHang = JSON.parse(localStorage.getItem('gio_hang_muakey')) || [];
+                if (cartBadge) cartBadge.innerText = gioHang.length;
+            } else {
+                // Ẩn giỏ hàng nếu chưa login
+                if (cartIcon) cartIcon.style.display = 'none';
+            }
+
+            // REQ 5: XỬ LÝ AVATAR & NÚT ĐĂNG NHẬP
+            const btnLogin = document.querySelector('.btn-danger[href*="index-login"]');
+            const userMenu = document.querySelector('.user-menu-wrapper');
+
+            if (isLogin) {
+                if (btnLogin) btnLogin.parentElement.style.display = 'none'; // Ẩn nút đăng nhập
+                if (userMenu) userMenu.style.display = 'block'; // Hiện Avatar
+            } else {
+                if (btnLogin) btnLogin.parentElement.style.display = 'block'; // Hiện nút đăng nhập
+                if (userMenu) userMenu.style.display = 'none'; // Ẩn Avatar
+            }
+
+            // REQ 4: CẬP NHẬT ĐIỂM SỐ (Lấy từ localStorage cập nhật bên Thanh Toán)
+            const diemDisplay = document.querySelector('.balance-pill');
+            let diemHienTai = localStorage.getItem('user_points') || 0;
+            if (diemDisplay) {
+                diemDisplay.innerText = `+ ${diemHienTai} điểm`;
+            }
+
+            // REQ 11: XỬ LÝ TÌM KIẾM
+            const formTimKiem = document.querySelector('.khung-tim-kiem');
+            if (formTimKiem) {
+                formTimKiem.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    let keyword = this.querySelector('input').value.toLowerCase();
+                    // Logic đơn giản: Nếu đang ở index thì lọc, không thì chuyển về index
+                    if (window.location.pathname.includes('index.html')) {
+                        // Lọc sản phẩm ở trang chủ
+                        let items = document.querySelectorAll('.san-pham-item');
+                        items.forEach(item => {
+                            let title = item.querySelector('.game-title').innerText.toLowerCase();
+                            if (title.includes(keyword)) {
+                                item.classList.remove('d-none');
+                                item.style.display = 'block';
+                            } else {
+                                item.classList.add('d-none');
+                                item.style.display = 'none';
+                            }
+                        });
+                    } else {
+                        // Chuyển trang (Giả lập)
+                        alert(`Đang tìm kiếm: ${keyword}. (Chức năng này cần Backend để chuyển hướng chính xác)`);
+                        window.location.href = `index.html?search=${keyword}`;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

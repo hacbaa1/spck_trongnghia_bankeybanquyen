@@ -1,0 +1,14 @@
+.div-header{
+    background-color: burlywood;
+    display: flex;
+}
+
+.div-header ul{
+    display: flex;
+    list-style: none;
+}
+
+.div-headerul ul li a{
+    color: black;
+    text-decoration: none;
+}

@@ -1,0 +1,26 @@
+/* màu cho body */
+.body{
+    background: linear-gradient(to bottom, #8a4e4e, #0044fd, #b2b43a);
+}
+.body .tên h1{
+    color: rgb(177, 65, 65);
+}
+.body .sởthích p{
+    color: #bff10a;
+    text-align: left;
+}
+.body .ảnh img{
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+}
+.body .kỉnăng li{
+    text-align: left;
+}
+.body .thôngtincánhân ul{
+    border: 2px solid #333;
+    padding: 10px;
+    width: fit-content;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}

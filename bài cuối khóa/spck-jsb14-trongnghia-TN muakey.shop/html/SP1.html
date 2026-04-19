@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm</title>
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="../styles/SP1.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- === [FIX V3] CSS ẨN THANH GOOGLE (CHÉP TỪ INDEX QUA) === -->
+    <style>
+        /* Ẩn thanh Banner Google nhưng vẫn giữ chức năng */
+        .goog-te-banner-frame {
+            visibility: hidden !important;
+            height: 0 !important;
+            width: 0 !important;
+            display: none !important;
+        }
+
+        body>iframe.goog-te-banner-frame {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+        }
+
+        /* Ép trang web luôn ở trên cùng */
+        body {
+            position: static !important;
+            top: 0px !important;
+        }
+
+        /* Ẩn các thành phần rác khác của Google */
+        .goog-logo-link {
+            display: none !important;
+        }
+
+        .goog-te-gadget {
+            height: 0 !important;
+            overflow: hidden !important;
+        }
+
+        .goog-tooltip {
+            display: none !important;
+        }
+
+        .goog-tooltip:hover {
+            display: none !important;
+        }
+
+        .goog-text-highlight {
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        /* QUAN TRỌNG: Ẩn Widget gốc bằng visibility để tool vẫn chạy ngầm */
+        #google_translate_element {
+            visibility: hidden !important;
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
+
+        .skiptranslate {
+            display: none !important;
+        }
+
+        body>.skiptranslate {
+            display: none !important;
+        }
+
+        /* Viết lại cho chắc chắn đúng thẻ đóng mở */
+        .goog-te-banner-frame {
+            visibility: hidden !important;
+            height: 0 !important;
+            width: 0 !important;
+            display: none !important;
+        }
+
+        body>iframe.goog-te-banner-frame {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+        }
+
+        body {
+            position: static !important;
+            top: 0px !important;
+        }
+
+        .goog-logo-link {
+            display: none !important;
+        }
+
+        .goog-te-gadget {
+            height: 0 !important;
+            overflow: hidden !important;
+        }
+
+        .goog-tooltip {
+            display: none !important;
+        }
+
+        #google_translate_element {
+            visibility: hidden !important;
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
+
+        .skiptranslate {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR (THANH TRẮNG) -->
+    <nav class="navbar bg-body-tertiary shadow-sm sticky-top">
+        <div class="container-fluid d-flex flex-nowrap align-items-center justify-content-between px-2 px-lg-4">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="../html/index.html"
+                style="min-width: fit-content;">
+                <div class="anh-logo-avata"><img src="../img/Avt-anime-nu-buon-3.jpg" alt="Logo"></div>
+                <div class="text-logo-avata">
+                    <p class="m-0 fw-bold text-primary d-none d-lg-block">MUAKEY-TN.COM</p>
+                    <p class="m-0 fw-bold text-primary d-lg-none">MUAKEY-TN</p>
+                </div>
+            </a>
+            <!-- Tìm kiếm -->
+            <form class="d-flex mx-2 flex-grow-1 flex-lg-grow-0 ms-lg-auto khung-tim-kiem">
+                <input class="form-control me-0" type="search" placeholder="Bạn tìm gì...">
+                <button class="btn btn-primary" type="submit">Tìm</button>
+            </form>
+            <!-- Đăng nhập -->
+            <div class="flex-shrink-0">
+                <a class="btn btn-danger fw-bold btn-sm" href="../html/index-login.html">Đăng nhập / Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+    <!-- KHUNG TOP BAR (THANH ĐEN) -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <!-- BÊN TRÁI -->
+            <div class="left-section">
+
+                <!-- 1. CÁI NÀY ĐỂ GOOGLE DỊCH HOẠT ĐỘNG (Đã ẩn CSS nhưng vẫn nằm trong DOM) -->
+                <div id="google_translate_element"></div>
+
+                <!-- 2. NÚT CHỌN NGÔN NGỮ TÙY CHỈNH -->
+                <div class="lang-dropdown">
+                    <button class="lang-btn" id="current-lang">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg" alt="VN"
+                            class="flag-icon">
+                        <span>Tiếng Việt</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                    </button>
+                    <div class="lang-content">
+                        <!-- Chuyển ngữ: Tiếng Việt -->
+                        <a href="javascript:void(0)"
+                            onclick="doGTranslate('vi', 'Tiếng Việt', 'https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg" alt="VN">
+                            Tiếng Việt
+                        </a>
+                        <!-- Chuyển ngữ: Tiếng Anh -->
+                        <a href="javascript:void(0)"
+                            onclick="doGTranslate('en', 'English', 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg"
+                                alt="US"> English
+                        </a>
+                        <!-- Chuyển ngữ: Trung Quốc -->
+                        <a href="javascript:void(0)"
+                            onclick="doGTranslate('zh-CN', 'Trung Quốc', 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg"
+                                alt="CN"> Trung Quốc
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Ở GIỮA -->
+            <div class="center-section">
+                <a href="#">Game news</a>
+                <a href="#">Hướng dẫn Muakey</a>
+            </div>
+            <!-- BÊN PHẢI -->
+            <div class="right-section">
+                <div class="balance-pill">+ 0đ</div>
+                <div class="cart-icon-container">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge">2</span>
+                </div>
+                <!-- PHẦN AVATAR VÀ MENU THẢ XUỐNG -->
+                <div class="user-menu-wrapper">
+                    <!-- Ảnh Avatar nút bấm -->
+                    <img src="https://i.pinimg.com/736x/0a/53/c3/0a53c3bbe2f56a1ddac34ea04a26be98.jpg" alt="Avatar"
+                        class="user-avatar" id="avatarBtn">
+
+                    <!-- Menu thả xuống -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <img src="https://i.pinimg.com/736x/0a/53/c3/0a53c3bbe2f56a1ddac34ea04a26be98.jpg"
+                                alt="User Avatar">
+                            <div class="header-info">
+                                <span class="user-name">Khách hàng</span>
+                                <span class="user-role">Thành viên</span>
+                            </div>
+                        </div>
+                        <hr class="dropdown-divider">
+                        <div class="dropdown-content">
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-user"></i> Trang cá nhân</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-pen-to-square"></i> Cập nhật hồ
+                                sơ</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-coins"></i> Điểm tích lũy</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-wallet"></i> Nạp tiền</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử
+                                nạp</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-download"></i> Phần mềm đã mua</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-gamepad"></i> Acc game đã mua</a>
+                            <a href="#" class="user-menu-item"><i class="fa-solid fa-ticket"></i> Mã giảm giá</a>
+                            <a href="#" class="user-menu-item logout-item" id="btn-dang-xuat"><i
+                                    class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- BANNER SẢN PHẨM -->
+    <section class="product-banner position-relative">
+        <div class="banner-bg-wrap">
+            <div class="bg-watermark">MUAKEY-TN</div>
+        </div>
+        <div class="container position-relative z-1 h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-auto">
+                    <div class="product-card-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/512px-Steam_icon_logo.svg.png"
+                            alt="Steam Wallet Card" class="product-img">
+                        <span class="badge-tag">Nhanh</span>
+                        <div class="bottom-info"><i class="fab fa-apple"></i> MAC | STEAMOS</div>
+                    </div>
+                </div>
+                <div class="col text-white ms-2 ms-md-4 pt-3">
+                    <h2 class="product-title fw-medium mb-2">USD Steam Wallet Card Order</h2>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rating-stars text-warning">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="sold-count text-white-50">Đã bán 6.4k</span>
+                    </div>
+                </div>
+            </div>
+            <!-- TÌM ĐOẠN NÀY VÀ SỬA LẠI -->
+            <div class="fav-btn-container">
+                <button class="btn text-white text-decoration-none btn-fav" onclick="toggleYeuThich(this)">
+                    <i class="far fa-heart me-1"></i> Yêu thích
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHÔNG GIAN ĐỆM -->
+    <div class="container mt-5 pt-4"></div>
+
+    <!-- ================= NỘI DUNG CHÍNH ================= -->
+    <div class="container mt-4">
+
+        <div class="row">
+
+            <!-- CỘT TRÁI: THÔNG BÁO + DANH SÁCH -->
+            <div class="col-lg-8 col-md-12 mb-4">
+
+                <!-- 1. Thông báo quan trọng -->
+                <div class="alert-box p-3 rounded mb-4"
+                    style="background-color: #1a1f36; color: #aab2bd; border: 1px solid #2d3655;">
+                    <h6 class="text-white"><i class="fas fa-exclamation-triangle me-2"></i>Thông báo quan trọng</h6>
+                    <p class="m-0 small">Chỉ chuyển vùng cho tài khoản chính chủ, không chuyển cho các tài khoản mua lại
+                        không có mail gốc!</p>
+                    <p class="m-0 small">Khách hàng cung cấp tài khoản mật khẩu steam để chuyển, đổi mật khẩu ngay sau
+                        khi chuyển xong.</p>
+                </div>
+
+                <!-- 2. Danh sách gói -->
+                <div class="row g-3">
+                    <!-- Gói 1 -->
+                    <div class="col-12 col-md-6">
+                        <div class="product-option-item active"
+                            onclick="chonGoi(this, 25000, 'Chuyển vùng Steam nạp USD')">
+                            <div class="d-flex align-items-center">
+                                <div class="option-img-wrapper">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/512px-Steam_icon_logo.svg.png"
+                                        alt="Steam">
+                                </div>
+                                <div class="option-info flex-grow-1 ms-3">
+                                    <h6 class="option-title mb-1">Chuyển vùng Steam nạp USD</h6>
+                                    <div class="option-status text-info"><i class="fas fa-truck-fast me-1"></i> Order
+                                    </div>
+                                </div>
+                                <div class="option-price text-end">
+                                    <div class="current-price">25.000đ</div>
+                                    <span class="badge rounded-pill bg-primary bg-opacity-75">-50%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gói 2 -->
+                    <div class="col-12 col-md-6">
+                        <div class="product-option-item" onclick="chonGoi(this, 470000, '20 USD Steam Wallet')">
+                            <div class="d-flex align-items-center">
+                                <div class="option-img-wrapper">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/512px-Steam_icon_logo.svg.png"
+                                        alt="Steam">
+                                    <span class="mini-tag slow">Chậm</span>
+                                </div>
+                                <div class="option-info flex-grow-1 ms-3">
+                                    <h6 class="option-title mb-1">20 USD Steam Wallet</h6>
+                                    <div class="option-status text-info"><i class="fas fa-truck-fast me-1"></i> Order
+                                    </div>
+                                </div>
+                                <div class="option-price text-end">
+                                    <div class="current-price">470.000đ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gói 3 -->
+                    <div class="col-12 col-md-6">
+                        <div class="product-option-item" onclick="chonGoi(this, 490000, '20 USD (Nhanh)')">
+                            <div class="d-flex align-items-center">
+                                <div class="option-img-wrapper">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/512px-Steam_icon_logo.svg.png"
+                                        alt="Steam">
+                                    <span class="mini-tag fast">Nhanh</span>
+                                </div>
+                                <div class="option-info flex-grow-1 ms-3">
+                                    <h6 class="option-title mb-1">20 USD (Nhanh)</h6>
+                                    <div class="option-status text-info"><i class="fas fa-truck-fast me-1"></i> Order
+                                    </div>
+                                </div>
+                                <div class="option-price text-end">
+                                    <div class="current-price">490.000đ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gói 4 -->
+                    <div class="col-12 col-md-6">
+                        <div class="product-option-item" onclick="chonGoi(this, 637000, '25 USD Steam Wallet')">
+                            <div class="d-flex align-items-center">
+                                <div class="option-img-wrapper">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/512px-Steam_icon_logo.svg.png"
+                                        alt="Steam">
+                                    <span class="mini-tag fast">Nhanh</span>
+                                </div>
+                                <div class="option-info flex-grow-1 ms-3">
+                                    <h6 class="option-title mb-1">25 USD Steam Wallet</h6>
+                                    <div class="option-status text-info"><i class="fas fa-truck-fast me-1"></i> Order
+                                    </div>
+                                </div>
+                                <div class="option-price text-end">
+                                    <div class="current-price">637.000đ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- END COL-LEFT -->
+
+            <!-- CỘT PHẢI: FORM MUA HÀNG -->
+            <div class="col-lg-4 col-md-12 mb-4">
+                <div class="sidebar-wrapper position-sticky" style="top: 80px;">
+
+                    <!-- KHỐI 1: THÔNG TIN ORDER -->
+                    <div class="sidebar-card order-info">
+                        <h6 class="sidebar-title">Thông tin Order</h6>
+                        <div class="mb-3">
+                            <div class="d-flex gap-2">
+                                <div style="width: 40%;">
+                                    <label class="text-secondary small mb-1">Kho còn:</label>
+                                    <div class="w-100 p-2 text-center rounded text-white-50 fw-bold"
+                                        style="background: #121520; border: 1px solid #2d3655; height: 38px; line-height: 20px;">
+                                        <span id="hienThiKho">9999</span>
+                                    </div>
+                                </div>
+                                <div style="width: 60%;">
+                                    <label class="text-secondary small mb-1">Số lượng mua:</label>
+                                    <div class="input-group">
+                                        <button class="btn btn-secondary border-0 px-2" onclick="doiSoLuong(-1)"
+                                            style="background: #2d3655;">-</button>
+                                        <input type="number" id="inputSoLuong" value="1" min="1"
+                                            class="form-control text-center text-white border-0"
+                                            style="background: #121520; -moz-appearance: textfield;"
+                                            oninput="tuNhapSoLuong()">
+                                        <button class="btn btn-secondary border-0 px-2" onclick="doiSoLuong(1)"
+                                            style="background: #2d3655;">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" placeholder="Tài khoản Steam cần chuyển *" class="sidebar-input">
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" placeholder="Mật Khẩu Steam cần chuyển *" class="sidebar-input">
+                        </div>
+                    </div>
+
+                    <!-- KHỐI 2: MÃ GIẢM GIÁ -->
+                    <div class="sidebar-card discount-info mt-3">
+                        <h6 class="sidebar-title mb-2" style="font-size: 14px;">Mã giảm giá</h6>
+                        <div class="input-group">
+                            <input type="text" id="inputMaGiamGia" class="form-control sidebar-input rounded-start"
+                                placeholder="Nhập mã..." style="border-radius: 8px 0 0 8px;">
+                            <button class="btn btn-primary" onclick="apDungMa()" style="border-radius: 0 8px 8px 0;">Áp
+                                dụng</button>
+                        </div>
+                        <div id="thongBaoMa" class="small mt-2" style="font-style: italic; min-height: 20px;"></div>
+                    </div>
+
+                    <!-- KHỐI 3: THANH TOÁN & NÚT HÀNH ĐỘNG -->
+                    <div class="sidebar-card payment-info mt-3">
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span class="text-secondary">Đơn giá</span>
+                            <span class="text-white" id="hienThiDonGia">25.000đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span class="text-secondary" id="labelGiamGia">Giảm giá (0%)</span>
+                            <span class="text-success" id="hienThiGiamGia">-0đ</span>
+                        </div>
+                        <div class="divider my-3 border-top border-secondary opacity-25"></div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold text-white">Tổng tiền</span>
+                            <span class="text-warning fw-bold fs-4" id="hienThiTongTien">25.000đ</span>
+                        </div>
+
+                        <!-- 2 NÚT HÀNH ĐỘNG MỚI -->
+                        <div class="action-buttons-container">
+                            <!-- Nút Mua Ngay (Màu Đỏ) -->
+                            <a href="./thanhtoan.html" class="btn-action btn-buy-now"
+                                onclick="luuDuLieuTruocKhiQuaTrang(event)">
+                                Mua ngay
+                            </a>
+
+                            <!-- Nút Thêm Giỏ (Màu Xanh) -->
+                            <a href="./giohang.html" class="btn-action btn-add-cart" onclick="themVaoGio(event)">
+                                <i class="fas fa-cart-plus"></i> Thêm giỏ
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- KHỐI 4: SP LIÊN QUAN -->
+                    <div class="sidebar-card related-products mt-3">
+                        <!-- Menu Tab -->
+                        <div class="custom-tabs mb-3 d-flex bg-dark rounded-pill p-1">
+                            <button id="btnTabRelated"
+                                class="btn btn-sm text-white w-50 rounded-pill bg-secondary bg-opacity-25"
+                                onclick="doiTab('related')">Sản phẩm liên quan</button>
+                            <button id="btnTabGames" class="btn btn-sm text-secondary w-50 rounded-pill"
+                                onclick="doiTab('games')">Trò chơi</button>
+                        </div>
+
+                        <!-- 1. Nội dung Tab Sản phẩm liên quan (Đang hiện) -->
+                        <div id="contentRelated" class="d-flex flex-column gap-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="https://via.placeholder.com/40" class="rounded" width="40" height="40">
+                                <div class="lh-1">
+                                    <div class="text-white small fw-bold mb-1">Nạp CookieRun: Kingdom</div>
+                                    <div class="text-warning small" style="font-size: 12px;">122.500đ</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Nội dung Tab Trò chơi (Mặc định ẩn) -->
+                        <div id="contentGames" class="d-none flex-column gap-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Valorant_icon.svg/1024px-Valorant_icon.svg.png"
+                                    class="rounded" width="40" height="40">
+                                <div class="lh-1">
+                                    <div class="text-white small fw-bold mb-1">Valorant Points</div>
+                                    <div class="text-warning small" style="font-size: 12px;">220.000đ</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/League_of_Legends_Icon.svg/1024px-League_of_Legends_Icon.svg.png"
+                                    class="rounded" width="40" height="40">
+                                <div class="lh-1">
+                                    <div class="text-white small fw-bold mb-1">Liên Minh Huyền Thoại</div>
+                                    <div class="text-warning small" style="font-size: 12px;">100.000đ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div> <!-- END COL-RIGHT -->
+
+        </div> <!-- END ROW TRÊN -->
+
+        <!-- HÀNG 2: MÔ TẢ SẢN PHẨM -->
+        <div class="row">
+            <div class="col-12">
+                <div class="description-box mb-5">
+                    <h5 class="desc-heading border-bottom pb-2 mb-3">Mô tả</h5>
+                    <div class="desc-content-wrap collapsed" id="descContent">
+                        <h6 class="text-white fw-bold">Steam Wallet card là gì?</h6>
+                        <p>Steam Wallet là một hình thức nạp tiền tài khoản an toàn...</p>
+                        <p>Bao gồm: thẻ tín dụng, PayPal...</p>
+                        <div class="text-center my-3">
+                            <img src="https://store.steampowered.com/public/images/gift/steamcards_cards_02.png"
+                                alt="Steam Wallet" class="img-fluid rounded border border-secondary"
+                                style="max-height: 200px;">
+                        </div>
+                        <h6 class="text-white fw-bold mt-3">Chính sách bảo hành</h6>
+                        <p>MuaKey cam kết bảo hành đối với tất cả các Steam Wallet Card được bán ra.</p>
+                        <div class="contact-info mt-4 pt-3 border-top border-secondary">
+                            <p class="mb-1"><i class="fas fa-globe text-primary me-2"></i> Website: https://muakey.com/
+                            </p>
+                            <p class="mb-0"><i class="fas fa-phone-alt text-danger me-2"></i> Hotline: 0982636800</p>
+                        </div>
+
+                        <div class="text-center mt-3" id="btnCollapseWrapper" style="display: none;">
+                            <button class="btn-toggle-desc" onclick="collapseContent()">Thu gọn <i
+                                    class="fas fa-chevron-up"></i></button>
+                        </div>
+                    </div>
+                    <div class="text-center mt-2" id="btnExpandWrapper">
+                        <button class="btn-toggle-desc" onclick="expandContent()">Xem thêm <i
+                                class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HÀNG 3: BÌNH LUẬN & ĐÁNH GIÁ (TOGGLE) -->
+        <div class="row">
+            <div class="col-12">
+                <div class="review-box">
+
+                    <!-- Tiêu đề -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="review-header-title m-0">Bình luận & đánh giá</h5>
+                    </div>
+
+                    <!-- Thống kê -->
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="stat-badge">873 Đánh giá</div>
+                        <div class="stat-badge">4.9/5 <i class="fas fa-star text-warning ms-1"></i></div>
+                    </div>
+
+                    <!-- Lưới bình luận -->
+                    <div class="row g-4" id="reviewContainer">
+
+                        <!-- CỘT 1 -->
+                        <div class="col-lg-6">
+                            <!-- Review 1 -->
+                            <div class="review-item">
+                                <img src="https://i.pravatar.cc/150?img=1" alt="Avatar" class="review-avatar">
+                                <div class="review-content">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <div class="review-user-name">Tiến Lộc Đỗ</div>
+                                            <div class="review-date">12 tháng 12, 2025</div>
+                                        </div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="review-text">Tuyệt vời</p>
+                                </div>
+                            </div>
+                            <!-- Review 2 -->
+                            <div class="review-item">
+                                <img src="https://i.pravatar.cc/150?img=3" alt="Avatar" class="review-avatar">
+                                <div class="review-content">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <div class="review-user-name">kiendz 123</div>
+                                            <div class="review-date">09 tháng 10, 2025</div>
+                                        </div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="review-text">Shop hỗ trợ nhiệt tình quá</p>
+                                </div>
+                            </div>
+                            <!-- Review 3 -->
+                            <div class="review-item">
+                                <img src="https://i.pravatar.cc/150?img=11" alt="Avatar" class="review-avatar">
+                                <div class="review-content">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <div class="review-user-name">Bitmac</div>
+                                            <div class="review-date">08 tháng 9, 2025</div>
+                                        </div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="review-text">Tốt</p>
+                                </div>
+                            </div>
+                            <!-- Review 7 (ẨN - Có class cmt-mo-rong và d-none) -->
+                            <div class="review-item cmt-mo-rong d-none">
+                                <img src="https://i.pravatar.cc/150?img=12" alt="Avatar" class="review-avatar">
+                                <div class="review-content">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <div class="review-user-name">Hải Đăng</div>
+                                            <div class="review-date">01 tháng 8, 2025</div>
+                                        </div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="review-text">Đã mua lần thứ 3, rất uy tín.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CỘT 2 -->
+                        <div class="col-lg-6">
+                            <!-- Review 4 -->
+                            <div class="review-item">
+                                <img src="https://i.pravatar.cc/150?img=4" alt="Avatar" class="review-avatar">
+                                <div class="review-content">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <div class="review-user-name">ZinMeya (想念你)</div>
+                                            <div class="review-date">20 tháng 10, 2025</div>
+                                        </div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="review-text">tuyệt quá lần này ấn mua cái máy giây có mã thẻ ngay</p>
+                                </div>
+                            </div>
+                            <!-- Review 5 -->
+                            <div class="review-item">
+                                <img src="https://i.pravatar.cc/150?img=5" alt="Avatar" class="review-avatar">
+                                <div class="review-content">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <div class="review-user-name">Đức Minh Lâm</div>
+                                            <div class="review-date">19 tháng 9, 2025</div>
+                                        </div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="review-text">Ok</p>
+                                </div>
+                            </div>
+                            <!-- Review 6 -->
+                            <div class="review-item">
+                                <img src="https://ui-avatars.com/api/?name=S&background=0D8ABC&color=fff" alt="Avatar"
+                                    class="review-avatar">
+                                <div class="review-content">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <div class="review-user-name">shoptaycam</div>
+                                            <div class="review-date">14 tháng 8, 2025</div>
+                                        </div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="review-text">uy tín ko lười biệp như mấy shop khác</p>
+                                </div>
+                            </div>
+                            <!-- Review 8 (ẨN - Có class cmt-mo-rong và d-none) -->
+                            <div class="review-item cmt-mo-rong d-none">
+                                <img src="https://i.pravatar.cc/150?img=60" alt="Avatar" class="review-avatar">
+                                <div class="review-content">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <div class="review-user-name">Nguyễn Văn A</div>
+                                            <div class="review-date">05 tháng 7, 2025</div>
+                                        </div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="review-text">Nhanh gọn lẹ, 5 sao!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> <!-- End Row Comment -->
+
+                    <!-- NÚT XEM THÊM / THU GỌN -->
+                    <button id="btnToggleCmt" class="btn-view-more-cmt" onclick="toggleBinhLuan()">
+                        Xem thêm bình luận <i class="fas fa-chevron-down ms-1"></i>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- END CONTAINER -->
+    <!-- NÚT CHAT NỔI -->
+    <div class="chat-widget-button" id="chatBtn">
+        <i class="fa-solid fa-comment-dots"></i>
+        <span>Chat ngay</span>
+    </div>
+
+    <!-- POPUP LIÊN HỆ -->
+    <div class="chat-popup" id="chatPopup">
+        <div class="popup-header">
+            <h3>Liên hệ hỗ trợ</h3>
+            <i class="fa-solid fa-xmark close-popup" id="closeChat"></i>
+        </div>
+        <div class="popup-body">
+            <div class="contact-actions">
+                <a href="https://zalo.me/0982636800" target="_blank" class="contact-item zalo-box">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/1200px-Icon_of_Zalo.svg.png"
+                        alt="Zalo">
+                    <span>Zalo</span>
+                </a>
+                <a href="tel:0982636800" class="contact-item phone-box">
+                    <div class="phone-icon-circle"><i class="fa-solid fa-phone"></i></div>
+                    <span>0982 636 800</span>
+                </a>
+            </div>
+            <p class="support-text">Hỗ trợ các ngày trong tuần từ 8h đến 24h</p>
+            <p class="support-email">Liên hệ hợp tác: <a href="mailto:muakeys@gmail.com">muakeys@gmail.com</a></p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <ul class="footer-menu">
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Điều khoản dịch vụ</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                    </ul>
+                    <div class="social-wrapper">
+                        <span class="social-text">Theo dõi chúng tôi trên</span>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <p>Hotline: <span class="highlight">0982636800</span> (Các ngày trong tuần từ 8h đến 24h)</p>
+                        <p>Email: <a href="mailto:muakeys@gmail.com" class="highlight">muakeys@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <p class="subscribe-label">Nhập Email để trở thành fan cứng!</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Nhập email của bạn" required>
+                        <button type="submit">Theo dõi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================================
+        // A. CÁC HÀM XỬ LÝ SẢN PHẨM & GIAO DIỆN (GLOBAL)
+        // ==========================================================
+
+        // --- 1. HÀM KÍCH HOẠT DỊCH BẰNG COOKIE ---
+        function doGTranslate(langCode, langName, flagUrl) {
+            const btn = document.getElementById('current-lang');
+            if (btn) {
+                btn.innerHTML = `
+                    <img src="${flagUrl}" alt="${langCode}" class="flag-icon">
+                    <span>${langName}</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                `;
+            }
+            const domain = window.location.hostname;
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + domain;
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=." + domain;
+
+            if (langCode === 'vi') { location.reload(); return; }
+
+            const cookieValue = "/vi/" + langCode;
+            document.cookie = "googtrans=" + cookieValue + "; path=/;";
+            document.cookie = "googtrans=" + cookieValue + "; path=/; domain=" + domain;
+            location.reload();
+        }
+
+        // --- 2. KHỞI TẠO DỮ LIỆU SẢN PHẨM ---
+        let giaHienTai = 25000;
+        let tenGoiHienTai = "Chuyển vùng Steam nạp USD";
+        let soLuong = 1;
+        let tonKho = 9999;
+
+        // --- 3. CHỌN GÓI ---
+        function chonGoi(element, giaMoi, tenGoi) {
+            document.querySelectorAll('.product-option-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            giaHienTai = giaMoi;
+            tenGoiHienTai = tenGoi;
+            capNhatHienThi();
+        }
+
+        // --- 4. TĂNG GIẢM SỐ LƯỢNG ---
+        function doiSoLuong(thamSo) {
+            let slMoi = soLuong + thamSo;
+            if (slMoi < 1) slMoi = 1;
+            if (slMoi > tonKho) slMoi = tonKho;
+            soLuong = slMoi;
+            document.getElementById('inputSoLuong').value = soLuong;
+            capNhatHienThi();
+        }
+
+        function tuNhapSoLuong() {
+            let val = parseInt(document.getElementById('inputSoLuong').value);
+            if (isNaN(val) || val < 1) val = 1;
+            soLuong = val;
+            capNhatHienThi();
+        }
+
+        function capNhatHienThi() {
+            let tong = giaHienTai * soLuong;
+            document.getElementById('hienThiDonGia').innerText = giaHienTai.toLocaleString('vi-VN') + 'đ';
+            document.getElementById('hienThiTongTien').innerText = tong.toLocaleString('vi-VN') + 'đ';
+        }
+
+        // --- 5. THÊM VÀO GIỎ ---
+        function themVaoGio(e) {
+            e.preventDefault();
+            let gioHang = JSON.parse(localStorage.getItem('gio_hang_muakey')) || [];
+            let itemMoi = {
+                id: 'SP_' + new Date().getTime(),
+                ten: tenGoiHienTai,
+                gia: giaHienTai,
+                soLuong: soLuong,
+                anh: document.querySelector('.product-img').src
+            };
+            let index = gioHang.findIndex(sp => sp.ten === itemMoi.ten);
+            if (index !== -1) { gioHang[index].soLuong += soLuong; }
+            else { gioHang.push(itemMoi); }
+            localStorage.setItem('gio_hang_muakey', JSON.stringify(gioHang));
+            window.location.href = "giohang.html";
+        }
+
+        // --- 6. CÁC HÀM GIAO DIỆN KHÁC (Mô tả, Bình luận, Tab, Yêu thích) ---
+        function expandContent() {
+            document.getElementById('descContent').classList.remove('collapsed');
+            document.getElementById('descContent').classList.add('expanded');
+            document.getElementById('btnExpandWrapper').style.display = 'none';
+            document.getElementById('btnCollapseWrapper').style.display = 'block';
+        }
+
+        function collapseContent() {
+            document.getElementById('descContent').classList.remove('expanded');
+            document.getElementById('descContent').classList.add('collapsed');
+            document.getElementById('btnExpandWrapper').style.display = 'block';
+            document.getElementById('btnCollapseWrapper').style.display = 'none';
+        }
+
+        function toggleBinhLuan() {
+            let cacCmtAn = document.querySelectorAll('.cmt-mo-rong');
+            let btn = document.getElementById('btnToggleCmt');
+            if (cacCmtAn.length > 0) {
+                let dangAn = cacCmtAn[0].classList.contains('d-none');
+                cacCmtAn.forEach(function (el) {
+                    if (dangAn) el.classList.remove('d-none');
+                    else el.classList.add('d-none');
+                });
+                if (dangAn) btn.innerHTML = 'Thu gọn bình luận <i class="fas fa-chevron-up ms-1"></i>';
+                else btn.innerHTML = 'Xem thêm bình luận <i class="fas fa-chevron-down ms-1"></i>';
+            }
+        }
+
+        function doiTab(loai) {
+            let btnRelated = document.getElementById('btnTabRelated');
+            let btnGames = document.getElementById('btnTabGames');
+            let contentRelated = document.getElementById('contentRelated');
+            let contentGames = document.getElementById('contentGames');
+
+            if (loai === 'related') {
+                btnRelated.classList.add('text-white', 'bg-secondary', 'bg-opacity-25');
+                btnRelated.classList.remove('text-secondary');
+                btnGames.classList.remove('text-white', 'bg-secondary', 'bg-opacity-25');
+                btnGames.classList.add('text-secondary');
+                contentRelated.classList.remove('d-none'); contentRelated.classList.add('d-flex');
+                contentGames.classList.remove('d-flex'); contentGames.classList.add('d-none');
+            } else {
+                btnGames.classList.add('text-white', 'bg-secondary', 'bg-opacity-25');
+                btnGames.classList.remove('text-secondary');
+                btnRelated.classList.remove('text-white', 'bg-secondary', 'bg-opacity-25');
+                btnRelated.classList.add('text-secondary');
+                contentGames.classList.remove('d-none'); contentGames.classList.add('d-flex');
+                contentRelated.classList.remove('d-flex'); contentRelated.classList.add('d-none');
+            }
+        }
+
+        function toggleYeuThich(btn) {
+            btn.classList.toggle('active');
+            let icon = btn.querySelector('i');
+            if (btn.classList.contains('active')) {
+                icon.classList.remove('far'); icon.classList.add('fas');
+            } else {
+                icon.classList.remove('fas'); icon.classList.add('far');
+            }
+        }
+
+        // ==========================================================
+        // B. XỬ LÝ LOGIC KHI TRANG LOAD (AUTH, CART, SEARCH...)
+        // ==========================================================
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // --- 1. CHAT WIDGET ---
+            const chatBtn = document.getElementById('chatBtn');
+            const chatPopup = document.getElementById('chatPopup');
+            const closeChat = document.getElementById('closeChat');
+            if (chatBtn && chatPopup && closeChat) {
+                chatBtn.addEventListener('click', () => { chatPopup.classList.add('show'); chatBtn.classList.add('an-di'); });
+                closeChat.addEventListener('click', () => { chatPopup.classList.remove('show'); chatBtn.classList.remove('an-di'); });
+            }
+
+            // --- 2. MENU NGÔN NGỮ ---
+            let langTimeout;
+            const dropdown = document.querySelector('.lang-dropdown');
+            const langBtn = document.getElementById('current-lang');
+            if (dropdown && langBtn) {
+                dropdown.addEventListener('mouseenter', () => { clearTimeout(langTimeout); dropdown.classList.add('show'); });
+                dropdown.addEventListener('mouseleave', () => { langTimeout = setTimeout(() => { dropdown.classList.remove('show'); }, 500); });
+                langBtn.addEventListener('click', function (e) { e.stopPropagation(); dropdown.classList.toggle('show'); });
+                document.addEventListener('click', function (e) { if (!dropdown.contains(e.target)) dropdown.classList.remove('show'); });
+            }
+
+            // --- 3. MENU AVATAR ---
+            const avatarBtn = document.getElementById('avatarBtn');
+            const userDropdown = document.getElementById('userDropdown');
+            if (avatarBtn && userDropdown) {
+                avatarBtn.addEventListener('click', function (e) { e.stopPropagation(); userDropdown.classList.toggle('active'); });
+                document.addEventListener('click', function (e) {
+                    if (!userDropdown.contains(e.target) && e.target !== avatarBtn) { userDropdown.classList.remove('active'); }
+                });
+            }
+
+            // --- 4. CLICK ICON GIỎ HÀNG -> CHUYỂN TRANG ---
+            const cartContainer = document.querySelector('.cart-icon-container');
+            if (cartContainer) {
+                cartContainer.onclick = function () { window.location.href = "giohang.html"; }
+            }
+
+            // =================================================
+            // --- 5. LOGIC ĐĂNG NHẬP / ĐĂNG XUẤT (QUAN TRỌNG) ---
+            // =================================================
+            const isLogin = localStorage.getItem('is_login') === 'true';
+
+            // Khai báo phần tử
+            const btnLogin = document.querySelector('.btn-danger[href*="index-login"]'); // Nút đỏ
+            const userMenu = document.querySelector('.user-menu-wrapper'); // Avatar
+            const cartIcon = document.querySelector('.cart-icon-container'); // Giỏ hàng
+            const diemDisplay = document.querySelector('.balance-pill'); // Điểm số
+            const cartBadge = document.querySelector('.cart-badge'); // Số lượng giỏ
+
+            if (isLogin) {
+                // === ĐÃ ĐĂNG NHẬP ===
+                if (btnLogin) btnLogin.parentElement.style.display = 'none';
+                if (userMenu) userMenu.style.display = 'block';
+
+                // Hiện Giỏ & Cập nhật số
+                if (cartIcon) cartIcon.style.display = 'flex';
+                let gioHang = JSON.parse(localStorage.getItem('gio_hang_muakey')) || [];
+                if (cartBadge) cartBadge.innerText = gioHang.length;
+
+                // Hiện Điểm
+                let diemHienTai = localStorage.getItem('user_points') || 0;
+                if (diemDisplay) diemDisplay.innerText = `+ ${diemHienTai}đ`;
+            } else {
+                // === CHƯA ĐĂNG NHẬP ===
+                if (btnLogin) btnLogin.parentElement.style.display = 'block';
+                if (userMenu) userMenu.style.display = 'none';
+
+                // Ẩn Giỏ hàng
+                if (cartIcon) cartIcon.style.display = 'none';
+
+                // Reset Điểm về 0
+                if (diemDisplay) diemDisplay.innerText = '+ 0đ';
+            }
+
+            // --- 6. XỬ LÝ ĐĂNG XUẤT (KHÔNG ALERT) ---
+            const logoutBtn = document.getElementById('btn-dang-xuat');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    localStorage.removeItem('is_login');
+                    window.location.reload();
+                });
+            }
+
+            // --- 7. XỬ LÝ TÌM KIẾM (KHÔNG ALERT) ---
+            const formTimKiem = document.querySelector('.khung-tim-kiem');
+            if (formTimKiem) {
+                formTimKiem.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    let keyword = this.querySelector('input').value.toLowerCase();
+                    if (window.location.pathname.includes('index.html')) {
+                        let items = document.querySelectorAll('.san-pham-item');
+                        items.forEach(item => {
+                            let title = item.querySelector('.game-title').innerText.toLowerCase();
+                            if (title.includes(keyword)) {
+                                item.classList.remove('d-none'); item.style.display = 'block';
+                            } else {
+                                item.classList.add('d-none'); item.style.display = 'none';
+                            }
+                        });
+                    } else {
+                        window.location.href = `index.html?search=${keyword}`;
+                    }
+                });
+            }
+        });
+    </script>
+
+    <!-- C. THƯ VIỆN GOOGLE DỊCH -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'vi',
+                includedLanguages: 'en,vi,zh-CN',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>

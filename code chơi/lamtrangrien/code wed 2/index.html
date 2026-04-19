@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>trongnghia2k10 — Links</title>
+
+    <!-- GỌI FILE CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrap">
+        <div class="card">
+
+            <!-- Avatar -->
+            <div class="avatar">
+                <img id="avatarImg" src="https://i.imgur.com/your-avatar.jpg" alt="avatar">
+            </div>
+
+            <!-- Tên -->
+            <h1 id="displayName">꧁༒☬τɾσηɠηɠɧία☬༒꧂</h1>
+
+            <!-- Mô tả -->
+            <p class="bio" id="bioText">
+                chuyên làm: ads, editor tất cả dạng video, dựng hình, 3d , 2d, VFX, phim hoạt hình, bán phần bản quyền phần mềm
+            </p>
+
+            <!-- Danh sách link -->
+            <div class="links" id="linksList">
+
+                <a class="btn" href="https://docs.google.com/spreadsheets/d/1onnzdJyUFVxqwt0V8W3fOHA8euvGvfSNcTjN3NMX200/edit?gid=0#gid=0" target="_blank">
+                    <div class="left">
+                        <div class="icon">▶</div>
+                        <div class="label">
+                            YouTube
+                            <span class="sub">Giá Shop Trọng Nghĩa</span>
+                        </div>
+                    </div>
+                    <div>→</div>
+                </a>
+
+                <a class="btn" href="https://discord.gg/GpefGu3rp6" target="_blank">
+                    <div class="left">
+                        <div class="icon">♪</div>
+                        <div class="label">
+                            TikTok
+                            <span class="sub">Server Discord: ꕥ 𝙢ấ𝙩ă𝙣𝙢ấ𝙩𝙣𝙜ủ𝙫ớ𝙞𝙖𝙣𝙞𝙢𝙖𝙩𝙞𝙤𝙣｡◕‿◕｡</span>
+                        </div>
+                    </div>
+                    <div>→</div>
+                </a>
+
+                <a class="btn" href="https://www.facebook.com/trong.nghia.588771" target="_blank">
+                    <div class="left">
+                        <div class="icon">f</div>
+                        <div class="label">
+                            Facebook
+                            <span class="sub">Facebook cá nhân</span>
+                        </div>
+                    </div>
+                    <div>→</div>
+                </a>
+
+                <a class="btn" href="https://www.facebook.com/trong.nghia.588771" target="_blank">
+                    <div class="left">
+                        <div class="icon">f</div>
+                        <div class="label">
+                            Facebook
+                            <span class="sub">Zalo</span>
+                        </div>
+                    </div>
+                    <div>→</div>
+                </a>
+
+                <a class="btn" href="https://www.youtube.com/@trongnghia2k10sky?sub_confirmation=1" target="_blank">
+                    <div class="left">
+                        <div class="icon">f</div>
+                        <div class="label">
+                            Facebook
+                            <span class="sub">Cho em xin 1 đăng ký với</span>
+                        </div>
+                    </div>
+                    <div>→</div>
+                </a>
+
+                <a class="btn" href="https://www.tiktok.com/@trongnghia5686?lang=vi-vn" target="_blank">
+                    <div class="left">
+                        <div class="icon">f</div>
+                        <div class="label">
+                            Facebook
+                            <span class="sub">TikTok</span>
+                        </div>
+                    </div>
+                    <div>→</div>
+                </a>
+
+                <a class="btn" href="https://www.youtube.com/@trongnghia2k10sky?sub_confirmation=1" target="_blank">
+                    <div class="left">
+                        <div class="icon">f</div>
+                        <div class="label">
+                            Facebook
+                            <span class="sub">Cho em xin 1 đăng ký với</span>
+                        </div>
+                    </div>
+                    <div>→</div>
+                </a>
+
+            </div>
+
+            <!-- Nút nhỏ -->
+            <div class="utilities">
+                <button class="small" id="copyBtn">Sao chép link</button>
+                <button class="small" id="shareBtn">Chia sẻ</button>
+            </div>
+
+        </div>
+
+    </div>
+
+<script>
+    // COPY LINK
+    const pageLink = location.href;
+    document.getElementById("copyBtn").onclick = async () => {
+        await navigator.clipboard.writeText(pageLink);
+        document.getElementById("copyBtn").textContent = "Đã sao chép!";
+        setTimeout(() => document.getElementById("copyBtn").textContent = "Sao chép link", 1500);
+    };
+
+    // SHARE
+    document.getElementById("shareBtn").onclick = async () => {
+        if (navigator.share) {
+            await navigator.share({ title: "trongnghia2k10", url: pageLink });
+        } else {
+            alert("Trình duyệt không hỗ trợ chia sẻ.");
+        }
+    };
+</script>
+
+</body>
+</html>

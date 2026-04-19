@@ -1,0 +1,510 @@
+/* ================= 1. CẤU HÌNH CHUNG ================= */
+:root {
+    --bg-body-dark: #0E0A2F;
+    --bg-card: #1a1f36;
+    --bg-input: #121520;
+    --border-color: #2d3655;
+    --primary-color: #0d6efd;
+    --text-white: #ffffff;
+    --text-gray: #aab2c0;
+    --text-yellow: #ffc107;
+    --text-orange: #ffaa00;
+}
+
+body {
+    background: linear-gradient(-45deg, #0E0A2F, #3a0ca3, #000000, #001e3c);
+    background-size: 400% 400%;
+    animation: chuyen-mau-nen 30s ease infinite;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-white);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    zoom: 0.8;
+}
+
+@keyframes chuyen-mau-nen {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ================= 2. NAVBAR ================= */
+.navbar {
+    padding: 8px 0 !important;
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    margin-bottom: 30px;
+}
+
+.anh-logo-avata {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--primary-color);
+}
+
+.anh-logo-avata img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-logo-avata p {
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.khung-tim-kiem {
+    width: 100%;
+    max-width: 600px;
+}
+
+.khung-tim-kiem input {
+    height: 38px;
+    font-size: 14px;
+}
+
+.khung-tim-kiem button {
+    height: 38px;
+    width: 80px;
+    font-weight: 600;
+}
+
+/* ================= 3. LAYOUT THANH TOÁN ================= */
+* {
+    box-sizing: border-box;
+}
+
+h2.section-title {
+    color: #ff4747;
+    margin-bottom: 15px;
+    font-weight: 400;
+    font-size: 20px;
+    padding-left: 0;
+    text-transform: lowercase;
+    margin-top: 0;
+}
+
+.payment-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 20px;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+/* --- CỘT 1: PHƯƠNG THỨC THANH TOÁN (STYLE CƠ BẢN) --- */
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Thẻ nút bấm bình thường (Khi chưa chọn) */
+.method-item {
+    display: flex;
+    align-items: stretch;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    position: relative;
+    background-color: transparent;
+    /* Để icon và info box tự lo màu nền */
+    border-radius: 12px;
+}
+
+.method-item:hover {
+    transform: translateX(5px);
+}
+
+/* Khôi phục màu đỏ cho Icon */
+.icon-box {
+    background-color: #ff4747;
+    color: white;
+    width: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+/* Khôi phục màu nền tối cho phần chữ */
+.info-box {
+    background-color: var(--bg-card);
+    flex-grow: 1;
+    padding: 10px 15px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.info-box h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    margin-top: 0;
+    color: #fff;
+}
+
+.info-box p {
+    font-size: 13px;
+    color: var(--text-gray);
+    margin-bottom: 0;
+}
+
+
+/* ====================================================================
+   HIỆU ỨNG VIỀN RGB SẮC NÉT (CHUẨN ẢNH 2 - KHÔNG NHÒE, KHÔNG FULL NỀN)
+   ==================================================================== */
+
+/* 1. Tạo chuyển động xoay tròn */
+@keyframes rgb-xoay-tron {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* 2. Cấu hình thẻ cha (Cái nút) */
+.method-item.active-method {
+    position: relative;
+    /* QUAN TRỌNG: Nền trong suốt để thấy lớp giả bên dưới */
+    background: transparent !important;
+    border: none !important;
+    border-radius: 12px;
+    transform: translateX(10px);
+    /* Vẫn giữ hiệu ứng đẩy sang phải */
+    z-index: 1;
+    overflow: hidden;
+    /* Cắt gọn mọi thứ nằm ngoài bo góc */
+}
+
+/* 3. LỚP MÀU RGB (Nằm dưới cùng, to hơn cái nút và xoay tròn) */
+.method-item.active-method::before {
+    content: '';
+    position: absolute;
+    /* Làm cho nó to gấp đôi để khi xoay vẫn phủ kín nút */
+    width: 200%;
+    height: 200%;
+    /* Căn giữa tâm xoay */
+    top: -50%;
+    left: -50%;
+
+    /* Dải màu giống hệt Ảnh 2: Xanh Cyan -> Tím -> Đỏ -> Vàng */
+    background: conic-gradient(#00f2ea,
+            #ea00d9,
+            #ff0050,
+            #f6ff00,
+            #00f2ea);
+
+    animation: rgb-xoay-tron 4s linear infinite;
+    z-index: -2;
+}
+
+/* 4. LỚP MẶT NẠ (Cái này quan trọng nhất để tạo viền) */
+/* Nó là một miếng màu tối đè lên trên, chỉ chừa lại mép ngoài */
+.method-item.active-method::after {
+    content: '';
+    position: absolute;
+
+    /* INSET: Đây là độ dày viền. 
+       2px = Viền mỏng. 
+       Muốn mỏng hơn nữa thì để 1px. 
+       Muốn dày thì để 3px. */
+    inset: 2px;
+
+    /* Màu nền trùng với màu web của ông để che đi phần ruột */
+    background: #1a1f36;
+
+    border-radius: 10px;
+    /* Bo góc nhỏ hơn thẻ cha xíu */
+    z-index: -1;
+}
+
+/* 5. Xử lý nội dung bên trong */
+.method-item.active-method .icon-box,
+.method-item.active-method .info-box {
+    /* Trong suốt để nhìn thấy lớp mặt nạ màu tối bên dưới */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.method-item.active-method h3 {
+    color: #fff !important;
+    /* Chữ trắng */
+    font-weight: bold;
+}
+
+/* --- CỘT 2: THÔNG BÁO (GIỮA) --- */
+.middle-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 53px;
+}
+
+.alert-box {
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+}
+
+.alert-content {
+    background-color: #232d42;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.warning-icon {
+    font-size: 30px;
+    color: #ff4747;
+}
+
+.red-text {
+    color: #ff4747;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.small-text {
+    font-size: 13px;
+    color: var(--text-gray);
+    margin-top: 5px;
+}
+
+.link-add-fund {
+    color: #4a90e2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.success-box {
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    padding: 10px;
+    display: none;
+}
+
+.success-content {
+    background-color: var(--primary-color);
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-icon {
+    font-size: 40px;
+}
+
+.promo-text {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.highlight-code {
+    background: #fff;
+    color: var(--primary-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* --- CỘT 3: GIỎ HÀNG --- */
+.cart-sidebar {
+    background-color: #0f172a;
+    border-radius: 10px;
+    padding: 20px;
+    color: #fff;
+    border: 1px solid var(--border-color);
+    margin-top: 53px;
+    height: fit-content;
+}
+
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.prod-img {
+    width: 50px;
+    height: 50px;
+    background: #333;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #555;
+}
+
+.prod-info {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.prod-price {
+    font-size: 15px;
+    text-align: right;
+    font-weight: 500;
+}
+
+.summary {
+    margin-top: 20px;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.total-row {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--text-yellow);
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #333;
+}
+
+.btn-checkout {
+    background-color: var(--primary-color);
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 18px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-checkout:hover {
+    background-color: #0a58ca;
+}
+
+.cart-sidebar div[style*="font-size: 10px"] {
+    font-size: 12px !important;
+    margin-top: 15px;
+    color: #aab2c0;
+}
+
+/* CSS cho nút Copy và khung chứa mã */
+.code-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+.highlight-code {
+    background: transparent;
+    /* Bỏ nền cũ */
+    color: #ffeb3b;
+    /* Màu vàng cho nổi */
+    font-weight: bold;
+    font-family: monospace;
+    font-size: 16px;
+}
+
+.btn-copy {
+    background: #0d6efd;
+    border: none;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.btn-copy:hover {
+    background: #0b5ed7;
+}
+
+.btn-copy:active {
+    transform: scale(0.9);
+}
+/* CSS cho ô nhập mã giảm giá ở cột phải */
+.discount-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.discount-input-group input {
+    flex: 1;
+    background: #121520;
+    border: 1px solid #2d3655;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+
+.discount-input-group input:focus {
+    border-color: #0d6efd;
+}
+
+.discount-input-group button {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.discount-input-group button:hover {
+    background: #0b5ed7;
+}
+
+/* Màu thông báo lỗi/thành công */
+.text-success { color: #4cd137 !important; }
+.text-danger { color: #ff4747 !important; }
